@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const LS="epp_v1";
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}
- S=Object.assign({done:{},scores:[],tests:[],loads:[],well:[],theme:"light",ans:{}},S||{})}
+ S=Object.assign({done:{},scores:[],tests:[],loads:[],well:[],theme:"dark",ans:{}},S||{})}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){alert("تعذر الحفظ على الجهاز (التخزين ممتلئ أو معطل).")}}
 load();
 document.documentElement.dataset.theme=S.theme;
@@ -95,7 +95,7 @@ function initViz(){
   const draw=p=>{const c=(a)=>a?"#e74c3c":"#f5a3a3";let h=`<rect x="40" y="30" width="95" height="50" rx="18" fill="${p==1?"#c0392b":"#5dade2"}" opacity=".85"/><rect x="165" y="30" width="95" height="50" rx="18" fill="${p==1?"#c0392b":"#e67e73"}" opacity=".85"/><rect x="40" y="90" width="95" height="100" rx="22" fill="${p==2?"#8e1b10":"#5dade2"}" opacity=".85"/><rect x="165" y="90" width="95" height="100" rx="22" fill="${p==2?"#8e1b10":"#e67e73"}" opacity=".85"/>`;
    h+=`<text x="88" y="60" font-size="11" text-anchor="middle" fill="#fff">أذين أيمن</text><text x="212" y="60" font-size="11" text-anchor="middle" fill="#fff">أذين أيسر</text><text x="88" y="145" font-size="11" text-anchor="middle" fill="#fff">بطين أيمن</text><text x="212" y="145" font-size="11" text-anchor="middle" fill="#fff">بطين أيسر</text>`;
    h+=`<text x="150" y="16" font-size="10" text-anchor="middle" fill="var(--mut)">الأزرق: دم قليل الأكسجين — الأحمر: دم غني بالأكسجين (تصوير مبسط)</text>`;
-   h+=p==0?`<text x="150" y="208" font-size="11" text-anchor="middle" fill="var(--tx)">⬇ امتلاء</text>`:p==1?`<text x="150" y="208" font-size="11" text-anchor="middle" fill="var(--tx)">⬇ الأذينان ← البطينان</text>`:`<text x="150" y="208" font-size="11" text-anchor="middle" fill="var(--tx)">⬆ البطينان ← الرئتان / الجسم</text>`;
+   h+=p==0?`<text x="150" y="208" font-size="11" text-anchor="middle" fill="var(--tx)">↓ امتلاء</text>`:p==1?`<text x="150" y="208" font-size="11" text-anchor="middle" fill="var(--tx)">↓ الأذينان ← البطينان</text>`:`<text x="150" y="208" font-size="11" text-anchor="middle" fill="var(--tx)">↑ البطينان ← الرئتان / الجسم</text>`;
    hs.innerHTML=h;$("#hTxt").textContent=T[p]};
   document.querySelectorAll("[data-hp]").forEach(b=>b.onclick=()=>draw(+b.dataset.hp));draw(0)}
  document.querySelectorAll("#bodySvg g[data-o]").forEach(g=>g.onclick=()=>{const b=BODY[g.dataset.o];$("#bodyTxt").innerHTML=`<b>${b[0]}</b><br>${b[1]}<br><a class="b" href="#/lesson/${b[2]}">افتح الدرس</a>`});
@@ -205,14 +205,14 @@ curriculum(){return `<h2>📚 المنهج الدراسي</h2><div class="grid">
 module(id){const m=modById(id);if(!m)return"غير موجود";
  return `<div class="card" style="border-top:5px solid ${m.c}"><h2>${m.ic} ${m.t}</h2><span class="en">${m.en}</span><p>${m.d}</p>
  <a class="b g" href="#/quiz/${m.id}">📝 اختبار الوحدة (${(D.quiz[m.id]||[]).length} سؤال)</a></div>
- ${m.lessons.map((l,i)=>`<a class="card" style="display:block;text-decoration:none;color:var(--tx)" href="#/lesson/${l.id}"><b>${S.done[l.id]?"✔":"⬜"} ${i+1}. ${l.t}</b><br><small class="en">${l.en}</small> <span class="pill">${l.lv}</span></a>`).join("")}`},
+ ${m.lessons.map((l,i)=>`<a class="card" style="display:block;text-decoration:none;color:var(--tx)" href="#/lesson/${l.id}"><b>${S.done[l.id]?"✓":"⬜"} ${i+1}. ${l.t}</b><br><small class="en">${l.en}</small> <span class="pill">${l.lv}</span></a>`).join("")}`},
 lesson(id){const l=lessonById(id);if(!l)return"غير موجود";const m=modById(l.mod),i=m.lessons.findIndex(x=>x.id===id);
  const prev=m.lessons[i-1],next=m.lessons[i+1];
  return `<p><a href="#/module/${m.id}">← ${m.t}</a></p><div class="card" style="border-top:5px solid ${m.c}"><h2>${l.t}</h2><span class="en">${l.en}</span> <span class="pill">${l.lv}</span>
  ${blocks(l.b)}
  ${l.key?`<div class="fb" style="background:rgba(11,111,184,.1);border-color:var(--pri)">🔑 <b>أهم النقاط:</b><ul>${l.key.map(k=>`<li>${k}</li>`).join("")}</ul></div>`:""}
  ${l.src?`<div class="src">📎 المصادر: ${l.src.map(s=>{const r=D.refs.find(x=>x.id===s);return r?`<a href="#/more/refs">${esc(r.short)}</a>`:""}).join("، ")}</div>`:""}
- <button class="b g" id="doneBtn">${S.done[id]?"✔ تم الإنجاز (اضغط للإلغاء)":"✔ أنهيت هذا الدرس"}</button></div>
+ <button class="b g" id="doneBtn">${S.done[id]?"✓ تم الإنجاز (اضغط للإلغاء)":"✓ أنهيت هذا الدرس"}</button></div>
  ${termsHTML(l.terms)}
  <div class="row">${prev?`<a class="b s" href="#/lesson/${prev.id}">→ ${prev.t}</a>`:""}${next?`<a class="b" href="#/lesson/${next.id}">${next.t} ←</a>`:`<a class="b" href="#/quiz/${m.id}">📝 اختبار الوحدة</a>`}</div>`},
 tools(){return `<h2>🧰 الأدوات</h2><div class="grid">
@@ -273,7 +273,7 @@ more(sub){if(sub==="refs")return refsPage();if(sub==="glossary")return glossPage
  <a class="mod" href="#/more/refs"><span class="ic">📚</span><b>المراجع العلمية</b><small>References</small></a>
  <a class="mod" href="#/more/glossary"><span class="ic">📖</span><b>القاموس والنطق</b><small>Glossary</small></a>
  <a class="mod" href="#/progress"><span class="ic">🏆</span><b>تقدمي</b><small>Progress</small></a>
- <a class="mod" href="#/more/honest"><span class="ic">✔</span><b>ما هو كامل وما هو ناقص</b><small>Honest status</small></a></div>
+ <a class="mod" href="#/more/honest"><span class="ic">✓</span><b>ما هو كامل وما هو ناقص</b><small>Honest status</small></a></div>
  <div class="card"><h3>المظهر</h3><button class="b s" id="themeBtn">تبديل الوضع الداكن / الفاتح</button></div>`}
 };
 function modCard(m){const d=m.lessons.filter(l=>S.done[l.id]).length;return `<a class="mod" href="#/module/${m.id}" style="--c:${m.c}"><span class="ic">${m.ic}</span><b>${m.t}</b><small>${m.en}</small><div class="bar"><i style="width:${d/m.lessons.length*100}%"></i></div><small>${d}/${m.lessons.length}</small></a>`}
@@ -296,7 +296,7 @@ function refsPage(){const types=[...new Set(D.refs.map(r=>r.type))];
 function glossPage(){return `<h2>📖 قاموس المصطلحات</h2><input id="gq" placeholder="ابحث بالعربي أو الإنجليزي"><div id="gl"></div>`}
 function glossList(q){q=norm(q||"");const l=D.terms.filter(t=>!q||norm(t.en+" "+t.ar+" "+t.d).includes(q));
  $("#gl").innerHTML=l.map(t=>`<div class="term card"><span class="en">${esc(t.en)}</span> — <b>${esc(t.ar)}</b><br><small>النطق: ${esc(t.pr)}</small><br>${t.d}</div>`).join("")||"لا نتائج."}
-function honestPage(){return `<h2>✔ الحالة الصادقة للتطبيق</h2><div class="card">${D.honest}</div>`}
+function honestPage(){return `<h2>✓ الحالة الصادقة للتطبيق</h2><div class="card">${D.honest}</div>`}
 
 /* ---------- quiz ---------- */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -312,7 +312,7 @@ function showQ(){const q=QZ.items[QZ.i],box=$("#qbox");
  const head=`<div class="card"><small>سؤال ${QZ.i+1} من ${QZ.items.length} — ${esc(q.topic)}${q.ty==="case"?" — دراسة حالة":""}</small>${q.sc?`<div class="note">${q.sc}</div>`:""}<h3>${q.q}</h3>`;
  const fin=(ok)=>{S.scores.push({id:q.id||q.q.slice(0,20),mod:q.mod,topic:q.topic,ok,ts:Date.now()});if(ok)QZ.ok++;save()};
  const nextBtn=`<button class="b" id="qnext">${QZ.i+1<QZ.items.length?"التالي ←":"عرض النتيجة"}</button>`;
- const showEx=(ok,extra)=>{$("#qex").innerHTML=`<div class="res">${ok?"✔ إجابة صحيحة":"❌ إجابة غير صحيحة"}${extra||""}<br>${q.e}</div>${nextBtn}`;$("#qnext").onclick=()=>{QZ.i++;showQ()}};
+ const showEx=(ok,extra)=>{$("#qex").innerHTML=`<div class="res">${ok?"✓ إجابة صحيحة":"❌ إجابة غير صحيحة"}${extra||""}<br>${q.e}</div>${nextBtn}`;$("#qnext").onclick=()=>{QZ.i++;showQ()}};
  if(q.ty==="num"){box.innerHTML=head+`<input id="qn" type="number" step="any" dir="ltr" inputmode="decimal" placeholder="الإجابة${q.u?" ("+q.u+")":""}"><button class="b g" id="qgo">تحقق</button><div id="qex"></div></div>`;
   $("#qgo").onclick=()=>{const x=Number(($("#qn").value||"").replace(",","."));if(!$("#qn").value.trim()||!Number.isFinite(x)){$("#qex").innerHTML='<span class="err">أدخل رقماً.</span>';return}
    const ok=Math.abs(x-q.a)<=(q.tol||0.01);$("#qgo").disabled=true;fin(ok);showEx(ok,ok?"":`<br>الإجابة الصحيحة: <b>${q.a}</b> ${q.u||""}`)};return}
