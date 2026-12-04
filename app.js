@@ -242,6 +242,7 @@ lab(){const sel=S.labSel||"cooper";const t=TESTS.find(x=>x[0]===sel);
 test(id){const c=D.testcards.find(x=>x.id===id);if(!c)return"غير موجود";
  return `<p><a href="#/lab">← المختبر</a></p><div class="card"><h2>${c.t}</h2><span class="en">${c.en}</span><span class="pill">${c.cat}</span>
  <table>${[["الهدف",c.purpose],["المعدات",c.equip],["البروتوكول",c.proto],["وحدة القياس",c.unit],["الحساب",c.calc],["التفسير",c.interp],["حدود الاختبار",c.lim],["احتياطات السلامة",c.safe]].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
+ ${window.animHTML?animHTML(c.id):""}
  ${window.stepArt?stepArt(c.id):""}
  ${c.calcId?`<div class="card">${calcHTML(c.calcId)}</div>`:""}
  ${c.src?`<div class="src">📎 ${c.src}</div>`:""}</div>`},
@@ -361,7 +362,7 @@ function route(){const h=location.hash.replace(/^#\/?/,"")||"home";const [p,a]=h
  const fn=pages[p]||pages.home;V().innerHTML=fn(a);window.scrollTo(0,0);
  document.querySelectorAll("nav.tabs a").forEach(x=>x.classList.toggle("on",x.dataset.t===({home:"home",curriculum:"curriculum",module:"curriculum",lesson:"curriculum",quiz:"curriculum",tools:"tools",calc:"tools",lab:"tools",test:"tools",monitor:"tools",vizlab:"tools",tutor:"tutor",progress:"progress",more:"progress"}[p]||"home")));
  bind();}
-function bind(){initViz();
+function bind(){initViz();if(window.animInit)animInit();
  document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>runCalc(b.dataset.run));
  const d=$("#doneBtn");if(d)d.onclick=()=>{const id=location.hash.split("/")[2];S.done[id]?delete S.done[id]:S.done[id]=Date.now();save();route()};
  if($("#qbox"))showQ();
