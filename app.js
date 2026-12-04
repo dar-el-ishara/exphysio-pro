@@ -242,6 +242,7 @@ lab(){const sel=S.labSel||"cooper";const t=TESTS.find(x=>x[0]===sel);
 test(id){const c=D.testcards.find(x=>x.id===id);if(!c)return"غير موجود";
  return `<p><a href="#/lab">← المختبر</a></p><div class="card"><h2>${c.t}</h2><span class="en">${c.en}</span><span class="pill">${c.cat}</span>
  <table>${[["الهدف",c.purpose],["المعدات",c.equip],["البروتوكول",c.proto],["وحدة القياس",c.unit],["الحساب",c.calc],["التفسير",c.interp],["حدود الاختبار",c.lim],["احتياطات السلامة",c.safe]].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
+ ${window.stepArt?stepArt(c.id):""}
  ${c.calcId?`<div class="card">${calcHTML(c.calcId)}</div>`:""}
  ${c.src?`<div class="src">📎 ${c.src}</div>`:""}</div>`},
 monitor(){const L=S.loads.slice().sort((a,b)=>a.d.localeCompare(b.d));
