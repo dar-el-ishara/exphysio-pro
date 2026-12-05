@@ -12,7 +12,7 @@ const APP_INTRO={
  t:"فسيولوجيا التمرين برو",
  s:"مرجع عربي عملي لفسيولوجيا التمرين: تفهم استجابة الجسم للجهد، وتقرأ أرقام لاعبك، وتختار الحمل على أساس علمي.",
  points:[
-  "٧٧ درساً موزّعة على ١٨ وحدة، من العضلة والتنفس إلى الهرمونات والتغذية والتأهيل.",
+  "٣٨ درساً موزّعة على ١٨ وحدة، من العضلة والتنفس إلى الهرمونات والتغذية والتأهيل.",
   "حاسبات واختبارات ميدانية تحسب النتيجة وتفسّرها لك بحدودها.",
   "كل معلومة لها مصدر مذكور، وما هو ناقص مكتوب بصراحة."
  ],
@@ -60,7 +60,7 @@ load();
 document.documentElement.dataset.theme=S.theme;
 const fmt=(n,d=1)=>Number.isFinite(n)?(+n.toFixed(d)).toLocaleString("en"):"-";
 const mods=D.modules, allLessons=mods.flatMap(m=>m.lessons.map(l=>Object.assign({},l,{mod:m.id})));
-const lessonById=id=>allLessons.find(l=>l.id===id), modById=id=>mods.find(m=>m.id===id);
+const lessonById=id=>allLessons.find(l=>l.id===id)||allLessons.find(l=>(D.alias&&D.alias[id])===l.id), modById=id=>mods.find(m=>m.id===id);
 const total=allLessons.length, doneN=()=>allLessons.filter(l=>S.done[l.id]).length;
 
 /* ---------- blocks ---------- */
@@ -254,7 +254,7 @@ module(id){const m=modById(id);if(!m)return"غير موجود";
  return `<div class="card" style="border-top:5px solid ${m.c}"><h2>${m.ic} ${m.t}</h2><p>${m.d}</p>
  <a class="b g" href="#/quiz/${m.id}"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20h4L19 9l-4-4L4 16zM13 7l4 4'/></svg> اختبار الوحدة (${(D.quiz[m.id]||[]).length} سؤال)</a></div>
  ${m.lessons.map((l,i)=>`<a class="card" style="display:block;text-decoration:none;color:var(--tx)" href="#/lesson/${l.id}"><b>${S.done[l.id]?"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg>":"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 4h16v16H4z'/></svg>"} ${i+1}. ${l.t}</b> <span class="pill">${l.lv}</span></a>`).join("")}`},
-lesson(id){const l=lessonById(id);if(!l)return"غير موجود";const m=modById(l.mod),i=m.lessons.findIndex(x=>x.id===id);
+lesson(id){const l=lessonById(id);if(!l)return"غير موجود";const m=modById(l.mod),i=m.lessons.findIndex(x=>x.id===l.id);
  const prev=m.lessons[i-1],next=m.lessons[i+1];
  return `<p><a href="#/module/${m.id}"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg> ${m.t}</a></p><div class="card" style="border-top:5px solid ${m.c}"><h2>${l.t}</h2> <span class="pill">${l.lv}</span>
  ${blocks(l.b)}
