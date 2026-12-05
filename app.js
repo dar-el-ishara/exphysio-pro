@@ -194,7 +194,7 @@ function weak(){const m={};S.scores.forEach(s=>{(m[s.topic]=m[s.topic]||{n:0,ok:
  return Object.entries(m).filter(([k,x])=>x.n>=2&&x.ok/x.n<0.6).map(([k,x])=>({topic:k,mod:x.mod,rate:x.ok/x.n}))}
 const pages={
 home(){const w=weak();const nextL=allLessons.find(l=>!S.done[l.id]);
- return `<div class="card"><h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'/></svg> جامعة فسيولوجيا التمرين</h2><p>منصة عربية تعليمية لفسيولوجيا التمرين وعلوم الرياضة، من الصفر حتى المستوى المتقدم، مع تطبيق كروي.</p>
+ return `<div class="card"><h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'/></svg> جامعة فسيولوجيا التمرين</h2><p>منصة عربية تعليمية لفسيولوجيا التمرين وعلوم الرياضة، من الصفر حتى المستوى المتقدم، مع تطبيق في كرة القدم.</p>
  <div class="bar"><i style="width:${pct()}%"></i></div><small>أنجزت ${doneN()} من ${total} درساً (${pct()}%)</small>
  ${nextL?`<p><a class="b" href="#/lesson/${nextL.id}">▶ أكمل: ${nextL.t}</a></p>`:"<p><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.5 6.4 20.2 8 13.8 3 9.5 9.5 9z'/></svg> أنهيت كل الدروس!</p>"}
  ${w.length?`<div class="note"><b>مواضيع ضعيفة تحتاج مراجعة:</b> ${w.map(x=>`<a href="#/quiz/${x.mod}">${esc(x.topic)}</a>`).join("، ")}</div>`:""}</div>
