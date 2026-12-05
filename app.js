@@ -327,7 +327,7 @@ more(sub){if(sub==="refs")return refsPage();if(sub==="glossary")return glossPage
  <div class="card"><h3>المظهر</h3><button class="b s" id="themeBtn">تبديل الوضع الداكن / الفاتح</button></div>
  <div class="card"><h3>عن التطبيق</h3><button class="b s" id="introBtn">${esc(APP_INTRO.menu)}</button></div>`}
 };
-function modCard(m){const d=m.lessons.filter(l=>S.done[l.id]).length;return `<a class="mod" href="#/module/${m.id}" style="--c:${m.c}"><span class="ic">${m.ic}</span><b>${m.t}</b><div class="bar"><i style="width:${d/m.lessons.length*100}%"></i></div><small class="cnt">${d} من ${m.lessons.length} درساً</small></a>`}
+function modCard(m){const d=m.lessons.filter(l=>S.done[l.id]).length;return `<a class="mod" href="#/module/${m.id}" style="--c:${m.c}"><span class="ic">${m.ic}</span><b>${m.t}</b><div class="bar"><i style="width:${d/m.lessons.length*100}%"></i></div><small class="cnt">${d===0?"صفر":d} من ${m.lessons.length} درساً</small></a>`}
 function nextLessonRec(){const l=allLessons.find(x=>!S.done[x.id]);return l?`الدرس التالي المقترح: <a href="#/lesson/${l.id}">${l.t}</a>`:"أنهيت كل الدروس. أعد اختبارات الوحدات للتثبيت."}
 function cmpText(a,t){const f=a[0].v,l=a[a.length-1].v,d=l-f;const dir=t[3];const better=dir==="hi"?d>0:dir==="lo"?d<0:null;
  return `<p>من ${a[0].d} إلى ${a[a.length-1].d}: تغيّر ${d>0?"+":""}${fmt(d,2)} ${t[2]} (${f} ← ${l}) ${d===0?"":better?"في الاتجاه الأفضل":"في الاتجاه الأسوأ"}.<br><small>الفرق قد يكون ضمن الخطأ الطبيعي للاختبار. لا تفسّره بدون النظر لظروف الاختبار.</small></p>`}
@@ -455,6 +455,14 @@ function arNum(root){
  }catch(e){}
 }
 function goBack(){if(history.length>1)history.back();else location.hash="#/home"}
-window.addEventListener("DOMContentLoaded",()=>{const bb=$("#btnBack"),bh=$("#btnHome");if(bb)bb.onclick=goBack;if(bh)bh.onclick=()=>{location.hash="#/home"};route();if(!introSeen())showIntro();try{new MutationObserver(function(){arNum(V())}).observe(V(),{childList:true,subtree:true,characterData:true})}catch(e){}});
+let numObs=null,numBusy=false,numRuns=0;
+function numSweep(){
+ if(numBusy)return;
+ numBusy=true;
+ try{if(numObs)numObs.disconnect();arNum(V());isoCodes(V());numRuns++;}
+ catch(e){}
+ finally{if(numObs)numObs.observe(V(),{childList:true,subtree:true,characterData:true});numBusy=false}
+}
+window.addEventListener("DOMContentLoaded",()=>{const bb=$("#btnBack"),bh=$("#btnHome");if(bb)bb.onclick=goBack;if(bh)bh.onclick=()=>{location.hash="#/home"};route();if(!introSeen())showIntro();try{numObs=new MutationObserver(function(){numSweep()});numObs.observe(V(),{childList:true,subtree:true,characterData:true})}catch(e){}});
 window.addEventListener("error",e=>{const v=$("#view");if(v&&!v.dataset.err){v.dataset.err=1;v.insertAdjacentHTML("afterbegin",`<div class="warn">حدث خطأ غير متوقع: ${esc(e.message)}. أعد فتح الصفحة.</div>`)}});
-window.__epp={CALCS,runCalc,tutorReply,allLessons,mods,S:()=>S};
+window.__epp={CALCS,runCalc,tutorReply,allLessons,mods,S:()=>S,numRuns:()=>numRuns};
