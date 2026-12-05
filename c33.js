@@ -1,6 +1,6 @@
 /* c33: animated step-by-step exercise player for the 11 field tests. Pure SVG + JS, offline, no external files. */
 (function(){
-const O="#ff8a3d",R="#ff5057",R2="#c0392b",Y="#ffc266",W="#e8eef5",M="#a3b3c4",BG="#17212f",LN="#2a3a50",GR=150;
+const O="#d97706",R="#c8102e",R2="#b91c1c",Y="#b45309",W="#1f2328",M="#5b636b",BG="#fffaf0",LN="#e2d9c6",GR=150;
 const AR="٠١٢٣٤٥٦٧٨٩",ar=n=>String(Math.round(n)).replace(/\d/g,d=>AR[d]);
 const rad=d=>d*Math.PI/180,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,lerp=(a,b,u)=>a+(b-a)*u;
 const sk=(c,w)=>`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
