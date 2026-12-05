@@ -92,7 +92,8 @@ label{font-size:.85rem;color:var(--mut);display:block;margin-top:4px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1;min-width:120px}
 /* ===== جداول ===== */
-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0;display:block;overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:0;table-layout:fixed}
 th,td{border:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:top}
 th{background:var(--thbg);font-weight:800}
 .num,.res b,td.ltr{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
@@ -129,3 +130,5 @@ sup.cit{font-size:.7em;color:var(--pri);font-weight:700}
 details.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
 details.q summary{font-weight:800;cursor:pointer;font-size:.9rem;color:var(--ink)}
 details.q p{margin:8px 0 0;font-size:.88rem;color:var(--tx)}
+
+table td,table th{word-break:break-word}
