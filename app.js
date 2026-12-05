@@ -43,7 +43,7 @@ VIZ.energy=()=>{return `<h3>⚡ منحنى مساهمة أنظمة الطاقة 
 <text x="38" y="178" font-size="9" fill="var(--mut)">1 ث</text><text x="95" y="178" font-size="9" fill="var(--mut)">10 ث</text><text x="140" y="178" font-size="9" fill="var(--mut)">1 د</text><text x="195" y="178" font-size="9" fill="var(--mut)">10 د</text><text x="250" y="178" font-size="9" fill="var(--mut)">1 س</text><text x="300" y="178" font-size="9" fill="var(--mut)">2 س+</text>
 <text x="170" y="198" font-size="10" fill="var(--tx)" text-anchor="middle">زمن الجهد الأقصى (مقياس لوغاريتمي تقريبي)</text>
 <text x="8" y="90" font-size="9" fill="var(--mut)" transform="rotate(-90 8 90)">المساهمة النسبية (شكل تخطيطي)</text></svg>
-<p><span style="color:var(--atp)">━ ATP-PCr</span> &nbsp; <span style="color:var(--gly)">╍ Glycolysis</span> &nbsp; <span style="color:var(--aer)">┅ Oxidative</span></p>
+<p><span style="color:var(--atp)">━ ATP-PCr</span> &nbsp; <span style="color:var(--gly)">╍ تحلل سكري</span> &nbsp; <span style="color:var(--aer)">┅ تأكسدي</span></p>
 <label>حرّك الشريط لتختار زمن الجهد: <b id="enT"></b></label>
 <input type="range" dir="ltr" id="enR" min="0" max="100" value="3">
 <div class="res" id="enTxt"></div>
@@ -88,7 +88,7 @@ function initViz(){
   for(let i=0;i<4;i++){const y=30+i*26;
    h+=`<line x1="${zl+4}" x2="${zl+4+L*0.42}" y1="${y}" y2="${y}" stroke="var(--atp)" stroke-width="3"/><line x1="${zl+L}" x2="${zl+L-L*0.42}" y1="${y}" y2="${y}" stroke="var(--atp)" stroke-width="3"/>`}
   for(let i=0;i<3;i++){const y=43+i*26;h+=`<line x1="${mid-L*0.3}" x2="${mid+L*0.3}" y1="${y}" y2="${y}" stroke="var(--aer)" stroke-width="7" stroke-linecap="round"/>`}
-  h+=`<text x="${zl}" y="142" font-size="9" fill="var(--mut)">Z</text><text x="${zl+L}" y="142" font-size="9" fill="var(--mut)">Z</text><text x="${mid}" y="12" font-size="10" text-anchor="middle" fill="var(--aer)">Myosin (سميك)</text><text x="${zl+L*0.2}" y="144" font-size="10" fill="var(--atp)">Actin (رفيع)</text>`;
+  h+=`<text x="${zl}" y="142" font-size="9" fill="var(--mut)">Z</text><text x="${zl+L}" y="142" font-size="9" fill="var(--mut)">Z</text><text x="${mid}" y="12" font-size="10" text-anchor="middle" fill="var(--aer)">ميوسين (خيوط سميكة)</text><text x="${zl+L*0.2}" y="144" font-size="10" fill="var(--atp)">أكتين (خيوط رفيعة)</text>`;
   $("#sarSvg").innerHTML=h;$("#sarT").textContent=v<.33?"مسترخٍ / ممتد":v<.66?"انقباض متوسط":"منقبض بشدة";
   $("#sarTxt").innerHTML=v<.33?"الخيوط الرفيعة (أكتين) والسميكة (ميوسين) متداخلة جزئياً فقط.":v<.66?"رؤوس الميوسين تشدّ الأكتين نحو المركز، فتقترب خطوط Z من بعضها.":"تداخل أكبر بين الخيوط وقصر السارْكومير. الخيوط نفسها لا تتقصّر؛ تنزلق فوق بعضها (Sliding filament theory).";};s.oninput=upd;upd()}
  const hs=$("#hSvg");if(hs){const T=["الأذينان والبطينان مسترخيان، والدم يدخل الأذينين ثم يمتلئ البطينان معظمهما بشكل سلبي.","الأذينان ينقبضان ويدفعان باقي الدم إلى البطينين.","البطينان ينقبضان: الأيمن يدفع الدم إلى الرئتين والأيسر إلى الشريان الأورطي وبقية الجسم. الصمامات الأذينية البطينية تُغلق."];
@@ -113,11 +113,11 @@ hrz:{t:"مناطق النبض",en:"Heart-rate zones",f:[["hrmax","HRmax (مقا�
    h+="<b>طريقة Karvonen (احتياطي النبض HRR)</b><table><tr><th>المنطقة</th><th>%HRR</th><th>النبض</th></tr>"+z.map(a=>`<tr><td>${a[2]}</td><td>${a[0]}–${a[1]}%</td><td>${fmt(v.hrrest+(v.hrmax-v.hrrest)*a[0]/100,0)} – ${fmt(v.hrrest+(v.hrmax-v.hrrest)*a[1]/100,0)}</td></tr>`).join("")+"</table>"}
   h+="<b>طريقة %HRmax</b><table><tr><th>المنطقة</th><th>%HRmax</th><th>النبض</th></tr>"+z.map(a=>`<tr><td>${a[2]}</td><td>${a[0]}–${a[1]}%</td><td>${fmt(v.hrmax*a[0]/100,0)} – ${fmt(v.hrmax*a[1]/100,0)}</td></tr>`).join("")+"</table>";
   return h+`<div class="note">تقسيم 5 مناطق بخطوات 10% هو اصطلاح شائع في التدريب وليس حداً فسيولوجياً ثابتاً. حدود العتبات تختلف من لاعب لآخر.</div>`},
- form:"Karvonen: HR هدف = HRrest + نسبة × (HRmax − HRrest) ؛ %HRmax: HR = نسبة × HRmax"},
+ form:"معادلة كارفونين: النبض المستهدف = نبض الراحة + النسبة × (أقصى نبض − نبض الراحة) ؛ وبنسبة من أقصى نبض: النبض = النسبة × أقصى نبض"},
 co:{t:"النتاج القلبي",en:"Cardiac output",f:[["hr","معدل النبض","نبضة/د",20,240],["sv","حجم الضربة","مل",20,250]],
  fn:v=>`النتاج القلبي = <b>${fmt(v.hr*v.sv/1000,2)}</b> لتر/دقيقة`+`<div class="note">قيمة حسابية من رقمين تدخلهما أنت، وليست قياساً طبياً للنتاج القلبي. القياس الفعلي يحتاج أجهزة (مثل إيكو القلب أو طرق إعادة التنفس).</div>`,
  form:"Q = HR × SV  (مل/د ÷ 1000 = لتر/د)"},
-fick:{t:"معادلة Fick لـ VO₂",en:"Fick equation",f:[["hr","معدل النبض","نبضة/د",30,230],["sv","حجم الضربة","مل",30,250],["avo2","فرق الأكسجين الشرياني الوريدي (a-vO₂diff)","مل O₂ / 100 مل دم",1,25,.1],["bm","كتلة الجسم (اختياري)","كجم",15,150,.1]],
+fick:{t:"معادلة فيك لـ VO₂",en:"Fick equation",f:[["hr","معدل النبض","نبضة/د",30,230],["sv","حجم الضربة","مل",30,250],["avo2","فرق الأكسجين الشرياني الوريدي (a-vO₂diff)","مل O₂ / 100 مل دم",1,25,.1],["bm","كتلة الجسم (اختياري)","كجم",15,150,.1]],
  fn:v=>{const q=v.hr*v.sv/1000,vo2=q*v.avo2*10;let h=`Q = <b>${fmt(q,2)}</b> لتر/د<br>VO₂ = <b>${fmt(vo2/1000,2)}</b> لتر/د (مطلق)`;if(Number.isFinite(v.bm))h+=`<br>VO₂ النسبي = <b>${fmt(vo2/v.bm,1)}</b> مل/كجم/د`;return h+`<div class="note">تمرين تعليمي لفهم أن VO₂ = توصيل (القلب) × استخلاص (العضلات). القيم التي تدخلها هي افتراضاتك، لذلك النتيجة ليست قياساً.</div>`},
  form:"VO₂ = Q × (a-v̄O₂diff) ؛ مل/100مل × 10 = مل/لتر"},
 vo2c:{t:"تحويل VO₂ المطلق والنسبي و METs",en:"Absolute / relative VO₂",f:[["abs","VO₂ مطلق","لتر/د",0.2,8,.01],["bm","كتلة الجسم","كجم",15,150,.1]],
@@ -126,20 +126,20 @@ vo2c:{t:"تحويل VO₂ المطلق والنسبي و METs",en:"Absolute / re
 cooper:{t:"اختبار كوبر 12 دقيقة → VO₂max تقديري",en:"Cooper 12-min run",f:[["d","المسافة في 12 دقيقة","متر",800,5000,1]],
  fn:v=>{const r=(v.d-504.9)/44.73;return `VO₂max التقديري = <b>${fmt(r,1)}</b> مل/كجم/د`+`<div class="note">تقدير من أداء ميداني وليس قياساً معملياً لـ VO₂max. يتأثر بالدافعية وطريقة التوزيع والتجربة في الجري. المعادلة مأخوذة من دراسة على بالغين، ولا تُطبق على الأطفال كأنها قياس. للمقارنة بنفس اللاعب عبر الزمن استخدم المسافة نفسها.</div>`},
  form:"VO₂max ≈ (المسافة بالمتر − 504.9) ÷ 44.73 (معادلة كوبر الشائعة للبالغين)"},
-rock:{t:"اختبار Rockport للمشي (بالغون)",en:"Rockport 1-mile walk",f:[["wt","كتلة الجسم","كجم",35,200,.1],["age","العمر (الدراسة الأصلية 30–69)","سنة",18,79],["sex","الجنس: 1 = ذكر ، 0 = أنثى","",0,1,1],["tm","زمن مشي 1 ميل (1609 م)","دقيقة",8,30,.01],["hr","النبض عند نهاية المشي","نبضة/د",60,220]],
+rock:{t:"اختبار روكبورت للمشي (بالغون)",en:"روكبورت 1-mile walk",f:[["wt","كتلة الجسم","كجم",35,200,.1],["age","العمر (الدراسة الأصلية 30–69)","سنة",18,79],["sex","الجنس: 1 = ذكر ، 0 = أنثى","",0,1,1],["tm","زمن مشي 1 ميل (1609 م)","دقيقة",8,30,.01],["hr","النبض عند نهاية المشي","نبضة/د",60,220]],
  fn:v=>{if(v.sex!==0&&v.sex!==1)return"ERR:الجنس يجب أن يكون 0 أو 1.";const lb=v.wt*2.20462;const r=132.853-0.0769*lb-0.3877*v.age+6.315*v.sex-3.2649*v.tm-0.1565*v.hr;return `VO₂max التقديري = <b>${fmt(r,1)}</b> مل/كجم/د`+(v.age<30||v.age>69?`<div class="warn">العمر خارج مدى الدراسة الأصلية (30–69). النتيجة أقل موثوقية.</div>`:"")+`<div class="note">تقدير من عينة بالغين. غير مناسب للأطفال والناشئين.</div>`},
  form:"VO₂max = 132.853 − 0.0769×الوزن(رطل) − 0.3877×العمر + 6.315×الجنس − 3.2649×الزمن(د) − 0.1565×HR (Kline et al., 1987)"},
-uth:{t:"نسبة النبض (Heart Rate Ratio)",en:"HRmax/HRrest method",f:[["hrmax","HRmax (مقاس)","نبضة/د",120,230],["hrrest","نبض الراحة","نبضة/د",30,100]],
+uth:{t:"نسبة النبض",en:"HRmax/HRrest method",f:[["hrmax","HRmax (مقاس)","نبضة/د",120,230],["hrrest","نبض الراحة","نبضة/د",30,100]],
  fn:v=>{if(v.hrrest>=v.hrmax)return"ERR:نبض الراحة يجب أن يكون أقل من HRmax.";return `VO₂max التقديري = <b>${fmt(15.3*v.hrmax/v.hrrest,1)}</b> مل/كجم/د<div class="note">فكرة الطريقة أن VO₂max يتناسب مع النسبة HRmax÷HRrest. تقدير تقريبي وليس قياساً، وخطؤه الفردي ملحوظ. HRmax الأفضل أن يكون مقاساً.</div>`},
  form:"VO₂max ≈ 15.3 × (HRmax ÷ HRrest) (Uth et al., 2004)"},
-yoyo:{t:"Yo-Yo IR1 → VO₂max تقديري",en:"Yo-Yo IR1 estimate",f:[["d","إجمالي المسافة","متر",40,4000,20]],
- fn:v=>{if(v.d%20!==0)return"ERR:مسافة Yo-Yo تُحسب بمضاعفات 20 م (كل مكوك 2×20 م = 40 م؛ الأرقام المسجلة تكون مضاعفات 40 عادة).";return `VO₂max التقديري = <b>${fmt(0.0084*v.d+36.4,1)}</b> مل/كجم/د<div class="note">المعادلة نُشرت من دراسة على بالغين مدرّبين، وغير موصى باستخدامها كقياس للأطفال. الاختبار نفسه يقيس القدرة على الجري المتقطع، والمسافة هي النتيجة الأهم للمقارنة.</div>`},
+yoyo:{t:"اختبار اليويو المتقطع IR1 → VO₂max تقديري",en:"اختبار اليويو المتقطع IR1 estimate",f:[["d","إجمالي المسافة","متر",40,4000,20]],
+ fn:v=>{if(v.d%20!==0)return"ERR:مسافة اليويو تُحسب بمضاعفات 20 م (كل مكوك 2×20 م = 40 م؛ الأرقام المسجلة تكون مضاعفات 40 عادة).";return `VO₂max التقديري = <b>${fmt(0.0084*v.d+36.4,1)}</b> مل/كجم/د<div class="note">المعادلة نُشرت من دراسة على بالغين مدرّبين، وغير موصى باستخدامها كقياس للأطفال. الاختبار نفسه يقيس القدرة على الجري المتقطع، والمسافة هي النتيجة الأهم للمقارنة.</div>`},
  form:"VO₂max ≈ 0.0084 × المسافة(م) + 36.4 (Bangsbo et al., 2008)"},
 spd:{t:"السرعة من المسافة والزمن",en:"Speed from distance/time",f:[["d","المسافة","متر",1,20000,.1],["t","الزمن","ثانية",0.5,7200,.01]],
  fn:v=>`السرعة = <b>${fmt(v.d/v.t,2)}</b> م/ث = <b>${fmt(v.d/v.t*3.6,1)}</b> كم/س`,form:"v = d ÷ t ؛ كم/س = م/ث × 3.6"},
 jump:{t:"ارتفاع القفز من زمن الطيران",en:"Jump height (flight time)",f:[["t","زمن الطيران","ثانية",0.1,1.2,.001]],
  fn:v=>`الارتفاع = <b>${fmt(9.81*v.t*v.t/8*100,1)}</b> سم<div class="note">الطريقة تفترض أن الجسم يهبط في نفس وضع الإقلاع (لا تثني الركبتين في الهواء)، وأن القياس بجهاز دقيق. التطبيق على فيديو أو ساعة توقيت عادية يعطي خطأ كبيراً.</div>`,form:"h = g × t² ÷ 8 ، g = 9.81 م/ث²"},
-wing:{t:"Wingate: القدرة والتعب",en:"Wingate power",f:[["load","الحمل (المقاومة)","كجم",1,15,.1],["dpr","مسافة الدورة الواحدة للعجلة (Monark 894E ≈ 6)","متر",1,10,.1],["pk","أعلى دورات في 5 ثوان","دورة",3,40,.1],["mn","أقل دورات في 5 ثوان","دورة",1,40,.1],["tot","إجمالي الدورات في 30 ثانية","دورة",15,200,.1],["bm","كتلة الجسم","كجم",15,150,.1]],
+wing:{t:"وينجيت: القدرة والتعب",en:"وينجيت power",f:[["load","الحمل (المقاومة)","كجم",1,15,.1],["dpr","مسافة الدورة الواحدة للعجلة (Monark 894E ≈ 6)","متر",1,10,.1],["pk","أعلى دورات في 5 ثوان","دورة",3,40,.1],["mn","أقل دورات في 5 ثوان","دورة",1,40,.1],["tot","إجمالي الدورات في 30 ثانية","دورة",15,200,.1],["bm","كتلة الجسم","كجم",15,150,.1]],
  fn:v=>{if(v.mn>v.pk)return"ERR:أقل دورات يجب ألا تزيد عن أعلى دورات.";const k=v.load*9.81*v.dpr;const pp=k*v.pk/5,mp=k*v.tot/30,mnp=k*v.mn/5;return `أعلى قدرة (5 ث) = <b>${fmt(pp,0)}</b> واط (${fmt(pp/v.bm,1)} واط/كجم)<br>القدرة المتوسطة (30 ث) = <b>${fmt(mp,0)}</b> واط (${fmt(mp/v.bm,1)} واط/كجم)<br>مؤشر التعب = <b>${fmt((pp-mnp)/pp*100,0)}</b>%<div class="note">يعتمد على إعداد جهاز الدراجة وبروتوكول الحمل الذي يحدده المختبر. لا تقارن نتائجك بجداول بدون نفس البروتوكول.</div>`},
  form:"القدرة (واط) = الحمل(كجم)×9.81×مسافة الدورة×الدورات ÷ الزمن ؛ مؤشر التعب = (أعلى − أقل) ÷ أعلى × 100"},
 rsa:{t:"اختبار تكرار العدو (RSA)",en:"Repeated sprint ability",f:[["times","أزمنة العدوات (ثواني) مفصولة بفواصل","ثانية",0,0]],text:true,
@@ -148,15 +148,15 @@ rsa:{t:"اختبار تكرار العدو (RSA)",en:"Repeated sprint ability",f
 hrr:{t:"استشفاء النبض",en:"Heart-rate recovery",f:[["pk","النبض عند نهاية الجهد","نبضة/د",80,230],["r1","النبض بعد دقيقة راحة","نبضة/د",40,220]],
  fn:v=>{if(v.r1>v.pk)return"ERR:نبض بعد الدقيقة لا يجب أن يزيد عن نبض نهاية الجهد في هذه الحالة.";return `HRR(1 د) = <b>${fmt(v.pk-v.r1,0)}</b> نبضة<div class="note">كل لاعب يقارَن بنفسه عبر الزمن بنفس شدة الجهد ونفس وضع الراحة. تأثر الاستشفاء بالحرارة والجفاف والنوم والتوتر. لا نعطي حدوداً للتشخيص.</div>`},form:"HRR = HR(نهاية الجهد) − HR(بعد 1 دقيقة)"},
 srpe:{t:"حمل الجلسة (sRPE)",en:"Session RPE load",f:[["rpe","RPE (مقياس CR10: 0–10)","",0,10,.5],["min","مدة الجلسة","دقيقة",5,300,1]],
- fn:v=>`حمل الجلسة = <b>${fmt(v.rpe*v.min,0)}</b> وحدة اعتباطية (AU)`,form:"Session load = RPE × المدة بالدقائق (Foster et al., 2001)"},
+ fn:v=>`حمل الجلسة = <b>${fmt(v.rpe*v.min,0)}</b> وحدة اعتباطية (AU)`,form:"حمل الجلسة = RPE × المدة بالدقائق (Foster et al., 2001)"},
 sweat:{t:"معدل التعرق ونسبة فقد الوزن",en:"Sweat rate",f:[["pre","الوزن قبل","كجم",15,150,.01],["post","الوزن بعد (بنفس الملابس وبعد المسح)","كجم",15,150,.01],["fl","السوائل المشروبة","لتر",0,5,.01],["ur","البول أثناء الجلسة","لتر",0,2,.01],["min","مدة الجلسة","دقيقة",10,300,1]],
  fn:v=>{const loss=v.pre-v.post+v.fl-v.ur;if(loss<-1)return"ERR:الأرقام غير منطقية (الوزن بعد أعلى جداً من قبل).";const pct=(v.pre-v.post)/v.pre*100;return `معدل التعرق = <b>${fmt(loss/(v.min/60),2)}</b> لتر/ساعة<br>نسبة تغير كتلة الجسم = <b>${fmt(pct,1)}</b>%`+(pct>=2?`<div class="warn">فقد كتلة الجسم 2% أو أكثر يُعد جفافاً أثناء الجهد في توصيات ACSM ويؤثر على الأداء. اشرب بحسب الخطة وراقب الأعراض.</div>`:"")+`<div class="note">1 كجم ≈ 1 لتر ماء تقريباً. المعدل يتغير مع الحرارة والشدة وارتداء الملابس.</div>`},form:"عرق (لتر) = وزن قبل − وزن بعد + سوائل − بول ؛ المعدل = عرق ÷ الساعات"},
-beep:{t:"Beep test: المسافة المقطوعة",en:"20 m shuttle distance",f:[["sh","إجمالي المكاكيك المكتملة (كل مكوك = 20 م)","مكوك",1,300,1]],
+beep:{t:"اختبار البيب: المسافة المقطوعة",en:"20 m shuttle distance",f:[["sh","إجمالي المكاكيك المكتملة (كل مكوك = 20 م)","مكوك",1,300,1]],
  fn:v=>`المسافة = <b>${fmt(v.sh*20,0)}</b> م`+`<div class="note">تحويل المستوى/المكوك إلى VO₂max يحتاج جدولاً أو معادلة Léger الأصلية حسب العمر والبروتوكول، ولا نقدّم رقماً لا نتأكد منه. سجّل المستوى والمكوك ثم قارن بنفس اللاعب.</div>`,form:"المسافة = عدد المكاكيك × 20 م"}
 };
 const calcOrder=["hrmax","hrz","co","fick","vo2c","cooper","rock","uth","yoyo","beep","spd","jump","wing","rsa","hrr","srpe","sweat"];
 function calcHTML(id){const c=CALCS[id];if(!c)return"";
- return `<div data-calc="${id}"><h3>🧮 ${c.t} <small class="en">${c.en}</small></h3>`+
+ return `<div data-calc="${id}"><h3>🧮 ${c.t}</h3>`+
  c.f.map(f=>f[0]==="times"?`<label>${f[1]}</label><input id="c-${id}-${f[0]}" placeholder="مثال: 6.9, 7.0, 7.1" dir="ltr">`:`<label>${f[1]}${f[2]?` (${f[2]})`:""}</label><input id="c-${id}-${f[0]}" type="number" inputmode="decimal" step="${f[5]||"any"}" min="${f[3]}" max="${f[4]}" dir="ltr">`).join("")+
  `<button class="b g" data-run="${id}">احسب</button><div class="res" id="r-${id}" style="display:none"></div><div class="src">📐 ${c.form}</div></div>`}
 function runCalc(id){const c=CALCS[id],box=$("#r-"+id),v={};let err=null;
@@ -173,9 +173,9 @@ function runCalc(id){const c=CALCS[id],box=$("#r-"+id),v={};let err=null;
 
 /* ---------- tests registry ---------- */
 const TESTS=[
-["cooper","كوبر 12 د (مسافة)","م","hi"],["yoyo","Yo-Yo IR1 (مسافة)","م","hi"],["sixmin","6 دقائق جري (مسافة)","م","hi"],["beep","Beep (مكاكيك)","مكوك","hi"],
+["cooper","كوبر 12 د (مسافة)","م","hi"],["yoyo","اختبار اليويو المتقطع IR1 (مسافة)","م","hi"],["sixmin","6 دقائق جري (مسافة)","م","hi"],["beep","البيب (مكاكيك)","مكوك","hi"],
 ["sprint","عدو (زمن)","ث","lo"],["rsabest","RSA أفضل زمن","ث","lo"],["rsadec","RSA نسبة التراجع","%","lo"],["cmj","قفز (ارتفاع)","سم","hi"],["agil","رشاقة (زمن)","ث","lo"],
-["rhr","نبض الراحة","نبضة/د","lo"],["hrr","استشفاء النبض 1 د","نبضة","hi"],["wpeak","Wingate أعلى قدرة","واط","hi"],["vo2lab","VO₂max معملي","مل/كجم/د","hi"],["vo2est","VO₂max تقديري","مل/كجم/د","hi"]];
+["rhr","نبض الراحة","نبضة/د","lo"],["hrr","استشفاء النبض 1 د","نبضة","hi"],["wpeak","وينجيت أعلى قدرة","واط","hi"],["vo2lab","VO₂max معملي","مل/كجم/د","hi"],["vo2est","VO₂max تقديري","مل/كجم/د","hi"]];
 
 /* ---------- charts ---------- */
 function lineChart(pts,unit){if(pts.length<1)return"";const W=320,H=160,p=34;
@@ -194,7 +194,7 @@ function weak(){const m={};S.scores.forEach(s=>{(m[s.topic]=m[s.topic]||{n:0,ok:
  return Object.entries(m).filter(([k,x])=>x.n>=2&&x.ok/x.n<0.6).map(([k,x])=>({topic:k,mod:x.mod,rate:x.ok/x.n}))}
 const pages={
 home(){const w=weak();const nextL=allLessons.find(l=>!S.done[l.id]);
- return `<div class="card"><h2>🎓 جامعة فسيولوجيا التمرين</h2><p>منصة عربية تعليمية لفسيولوجيا التمرين وعلوم الرياضة، من الصفر حتى المستوى المتقدم، مع تطبيق كروي. <span class="en">Exercise Physiology Pro</span></p>
+ return `<div class="card"><h2>🎓 جامعة فسيولوجيا التمرين</h2><p>منصة عربية تعليمية لفسيولوجيا التمرين وعلوم الرياضة، من الصفر حتى المستوى المتقدم، مع تطبيق كروي.</p>
  <div class="bar"><i style="width:${pct()}%"></i></div><small>أنجزت ${doneN()} من ${total} درساً (${pct()}%)</small>
  ${nextL?`<p><a class="b" href="#/lesson/${nextL.id}">▶ أكمل: ${nextL.t}</a></p>`:"<p>🎉 أنهيت كل الدروس!</p>"}
  ${w.length?`<div class="note"><b>مواضيع ضعيفة تحتاج مراجعة:</b> ${w.map(x=>`<a href="#/quiz/${x.mod}">${esc(x.topic)}</a>`).join("، ")}</div>`:""}</div>
@@ -203,12 +203,12 @@ home(){const w=weak();const nextL=allLessons.find(l=>!S.done[l.id]);
  <div class="note">المحتوى تعليمي وليس استشارة طبية أو علاجية. القيم والمعادلات تقديرات تعليمية ما لم يُذكر أنها قياس معملي. اقرأ <a href="#/more/honest">ما هو الكامل وما هو الناقص</a>.</div>`},
 curriculum(){return `<h2>📚 المنهج الدراسي</h2><div class="grid">${mods.map(modCard).join("")}</div>`},
 module(id){const m=modById(id);if(!m)return"غير موجود";
- return `<div class="card" style="border-top:5px solid ${m.c}"><h2>${m.ic} ${m.t}</h2><span class="en">${m.en}</span><p>${m.d}</p>
+ return `<div class="card" style="border-top:5px solid ${m.c}"><h2>${m.ic} ${m.t}</h2><p>${m.d}</p>
  <a class="b g" href="#/quiz/${m.id}">📝 اختبار الوحدة (${(D.quiz[m.id]||[]).length} سؤال)</a></div>
- ${m.lessons.map((l,i)=>`<a class="card" style="display:block;text-decoration:none;color:var(--tx)" href="#/lesson/${l.id}"><b>${S.done[l.id]?"✓":"⬜"} ${i+1}. ${l.t}</b><br><small class="en">${l.en}</small> <span class="pill">${l.lv}</span></a>`).join("")}`},
+ ${m.lessons.map((l,i)=>`<a class="card" style="display:block;text-decoration:none;color:var(--tx)" href="#/lesson/${l.id}"><b>${S.done[l.id]?"✓":"⬜"} ${i+1}. ${l.t}</b> <span class="pill">${l.lv}</span></a>`).join("")}`},
 lesson(id){const l=lessonById(id);if(!l)return"غير موجود";const m=modById(l.mod),i=m.lessons.findIndex(x=>x.id===id);
  const prev=m.lessons[i-1],next=m.lessons[i+1];
- return `<p><a href="#/module/${m.id}">← ${m.t}</a></p><div class="card" style="border-top:5px solid ${m.c}"><h2>${l.t}</h2><span class="en">${l.en}</span> <span class="pill">${l.lv}</span>
+ return `<p><a href="#/module/${m.id}">← ${m.t}</a></p><div class="card" style="border-top:5px solid ${m.c}"><h2>${l.t}</h2> <span class="pill">${l.lv}</span>
  ${blocks(l.b)}
  ${l.key?`<div class="fb" style="background:rgba(11,111,184,.1);border-color:var(--pri)">🔑 <b>أهم النقاط:</b><ul>${l.key.map(k=>`<li>${k}</li>`).join("")}</ul></div>`:""}
  ${l.src?`<div class="src">📎 المصادر: ${l.src.map(s=>{const r=D.refs.find(x=>x.id===s);return r?`<a href="#/more/refs">${esc(r.short)}</a>`:""}).join("، ")}</div>`:""}
@@ -216,11 +216,11 @@ lesson(id){const l=lessonById(id);if(!l)return"غير موجود";const m=modByI
  ${termsHTML(l.terms)}
  <div class="row">${prev?`<a class="b s" href="#/lesson/${prev.id}">→ ${prev.t}</a>`:""}${next?`<a class="b" href="#/lesson/${next.id}">${next.t} ←</a>`:`<a class="b" href="#/quiz/${m.id}">📝 اختبار الوحدة</a>`}</div>`},
 tools(){return `<h2>🧰 الأدوات</h2><div class="grid">
- <a class="mod" href="#/calc" style="--c:var(--pri2)"><span class="ic">🧮</span><b>الحاسبات (${calcOrder.length})</b><small>Calculators</small></a>
- <a class="mod" href="#/lab" style="--c:var(--pri)"><span class="ic">🧪</span><b>مختبر الاختبارات وتسجيل النتائج</b><small>Testing lab</small></a>
- <a class="mod" href="#/monitor" style="--c:var(--acc)"><span class="ic">📈</span><b>مراقبة التدريب والحمل</b><small>Monitoring</small></a>
- <a class="mod" href="#/vizlab" style="--c:var(--aer)"><span class="ic">🎞</span><b>الرسوم التفاعلية</b><small>Interactive visuals</small></a>
- <a class="mod" href="#/more/glossary" style="--c:var(--gly)"><span class="ic">📖</span><b>قاموس المصطلحات</b><small>Glossary</small></a></div>`},
+ <a class="mod" href="#/calc" style="--c:var(--pri2)"><span class="ic">🧮</span><b>الحاسبات (${calcOrder.length})</b></a>
+ <a class="mod" href="#/lab" style="--c:var(--pri)"><span class="ic">🧪</span><b>مختبر الاختبارات وتسجيل النتائج</b></a>
+ <a class="mod" href="#/monitor" style="--c:var(--acc)"><span class="ic">📈</span><b>مراقبة التدريب والحمل</b></a>
+ <a class="mod" href="#/vizlab" style="--c:var(--aer)"><span class="ic">🎞</span><b>الرسوم التفاعلية</b></a>
+ <a class="mod" href="#/more/glossary" style="--c:var(--gly)"><span class="ic">📖</span><b>قاموس المصطلحات</b></a></div>`},
 calc(){return `<h2>🧮 الحاسبات</h2><div class="note">كل الحاسبات تتحقق من المدخلات وتعرض المعادلة والمصدر. النتائج تقديرات تعليمية وليست قياسات طبية.</div>${calcOrder.map(i=>`<div class="card">${calcHTML(i)}</div>`).join("")}`},
 vizlab(){return `<h2>🎞 الرسوم التفاعلية</h2><div class="card">${VIZ.energy()}</div><div class="card">${VIZ.sarc()}</div><div class="card">${VIZ.heart()}</div><div class="card">${VIZ.body()}</div>`},
 lab(){const sel=S.labSel||"cooper";const t=TESTS.find(x=>x[0]===sel);
@@ -238,9 +238,9 @@ lab(){const sel=S.labSel||"cooper";const t=TESTS.find(x=>x[0]===sel);
  <div class="note">المقارنة هنا بين نتائج نفس اللاعب في نفس الاختبار فقط. لا نعرض معايير عامة لأن المعايير تعتمد على العمر والجنس والبروتوكول، ولا تُطبق معايير الكبار على الأطفال.</div></div>
  <div class="card"><h3>كل السجلات</h3>${S.tests.length?`<table><tr><th>التاريخ</th><th>اللاعب</th><th>الاختبار</th><th>النتيجة</th><th></th></tr>${S.tests.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(r=>`<tr><td>${r.d}</td><td>${esc(r.p)}</td><td>${(TESTS.find(x=>x[0]===r.k)||[0,r.k])[1]}</td><td dir="ltr">${r.v}</td><td><button class="b r" data-deltest="${r.id}">حذف</button></td></tr>`).join("")}</table>`:"لا سجلات."}
  <button class="b s" id="tdemo">➕ تحميل بيانات تجريبية</button> <button class="b r" id="tdemoDel">🗑 حذف التجريبية فقط</button></div>
- <h3>📘 بطاقات شرح الاختبارات</h3><div class="grid">${D.testcards.map(c=>`<a class="mod" href="#/test/${c.id}"><b>${c.t}</b><small>${c.en}</small></a>`).join("")}</div>`},
+ <h3>📘 بطاقات شرح الاختبارات</h3><div class="grid">${D.testcards.map(c=>`<a class="mod" href="#/test/${c.id}"><b>${c.t}</b></a>`).join("")}</div>`},
 test(id){const c=D.testcards.find(x=>x.id===id);if(!c)return"غير موجود";
- return `<p><a href="#/lab">← المختبر</a></p><div class="card"><h2>${c.t}</h2><span class="en">${c.en}</span><span class="pill">${c.cat}</span>
+ return `<p><a href="#/lab">← المختبر</a></p><div class="card"><h2>${c.t}</h2><span class="pill">${c.cat}</span>
  <table>${[["الهدف",c.purpose],["المعدات",c.equip],["البروتوكول",c.proto],["وحدة القياس",c.unit],["الحساب",c.calc],["التفسير",c.interp],["حدود الاختبار",c.lim],["احتياطات السلامة",c.safe]].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
  ${window.animHTML?animHTML(c.id):""}${window.vidHTML?vidHTML(c.id):""}
  ${window.stepArt?stepArt(c.id):""}
@@ -272,13 +272,13 @@ progress(){const sc=S.scores,ok=sc.filter(x=>x.ok).length;const w=weak();
  <div class="card"><button class="b r" id="resetAll">🗑 مسح كل بياناتي (دروس، نتائج، سجلات)</button></div>`},
 more(sub){if(sub==="refs")return refsPage();if(sub==="glossary")return glossPage();if(sub==="honest")return honestPage();
  return `<h2>⚙️ المزيد</h2><div class="grid">
- <a class="mod" href="#/more/refs"><span class="ic">📚</span><b>المراجع العلمية</b><small>References</small></a>
- <a class="mod" href="#/more/glossary"><span class="ic">📖</span><b>القاموس والنطق</b><small>Glossary</small></a>
- <a class="mod" href="#/progress"><span class="ic">🏆</span><b>تقدمي</b><small>Progress</small></a>
- <a class="mod" href="#/more/honest"><span class="ic">✓</span><b>ما هو كامل وما هو ناقص</b><small>Honest status</small></a></div>
+ <a class="mod" href="#/more/refs"><span class="ic">📚</span><b>المراجع العلمية</b></a>
+ <a class="mod" href="#/more/glossary"><span class="ic">📖</span><b>القاموس والنطق</b></a>
+ <a class="mod" href="#/progress"><span class="ic">🏆</span><b>تقدمي</b></a>
+ <a class="mod" href="#/more/honest"><span class="ic">✓</span><b>ما هو كامل وما هو ناقص</b></a></div>
  <div class="card"><h3>المظهر</h3><button class="b s" id="themeBtn">تبديل الوضع الداكن / الفاتح</button></div>`}
 };
-function modCard(m){const d=m.lessons.filter(l=>S.done[l.id]).length;return `<a class="mod" href="#/module/${m.id}" style="--c:${m.c}"><span class="ic">${m.ic}</span><b>${m.t}</b><small>${m.en}</small><div class="bar"><i style="width:${d/m.lessons.length*100}%"></i></div><small>${d}/${m.lessons.length}</small></a>`}
+function modCard(m){const d=m.lessons.filter(l=>S.done[l.id]).length;return `<a class="mod" href="#/module/${m.id}" style="--c:${m.c}"><span class="ic">${m.ic}</span><b>${m.t}</b><div class="bar"><i style="width:${d/m.lessons.length*100}%"></i></div><small>${d}/${m.lessons.length}</small></a>`}
 function nextLessonRec(){const l=allLessons.find(x=>!S.done[x.id]);return l?`الدرس التالي المقترح: <a href="#/lesson/${l.id}">${l.t}</a>`:"أنهيت كل الدروس. أعد اختبارات الوحدات للتثبيت."}
 function cmpText(a,t){const f=a[0].v,l=a[a.length-1].v,d=l-f;const dir=t[3];const better=dir==="hi"?d>0:dir==="lo"?d<0:null;
  return `<p>من ${a[0].d} إلى ${a[a.length-1].d}: تغيّر ${d>0?"+":""}${fmt(d,2)} ${t[2]} (${f} ← ${l}) ${d===0?"":better?"في الاتجاه الأفضل":"في الاتجاه الأسوأ"}.<br><small>الفرق قد يكون ضمن الخطأ الطبيعي للاختبار. لا تفسّره بدون النظر لظروف الاختبار.</small></p>`}
