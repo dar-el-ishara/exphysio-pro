@@ -58,7 +58,7 @@ WARN("اللاعب الذي يعاني من صفير أو سعال أو ضيق �
 ["VE تزيد مع الجهد وتصعد أسرع عند عتبة.","الرئة ليست العامل المحدد غالباً.","أعراض غير طبيعية = إحالة."],["vt","eih"],["openstax","hargreaves"])
 ]);
 
-M("vo2","<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M14 4a1.5 1.5 0 1 0 .01 0M9 21l3-6-3-3 2-5 4 3 3 1M12 15l4 2v4'/></svg>","VO₂max والقدرة الهوائية","VO₂max & Aerobic Capacity","#5b3fa0","استهلاك الأكسجين، VO₂max المطلق والنسبي، العتبات، اقتصاد الجري، وحدود تقدير VO₂max.",[
+M("vo2","<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M14 4a1.5 1.5 0 1 0 .01 0M9 21l3-6-3-3 2-5 4 3 3 1M12 15l4 2v4'/></svg>","VO₂max والقدرة الهوائية","VO₂max & Aerobic Capacity","#c8102e","استهلاك الأكسجين، VO₂max المطلق والنسبي، العتبات، اقتصاد الجري، وحدود تقدير VO₂max.",[
 L("vo2-1","استهلاك الأكسجين ومعادلة Fick","Oxygen uptake & the Fick equation",MID,[
 P("<span class='en'>VO₂</span> هو كمية الأكسجين التي يستهلكها الجسم في الدقيقة. تعبر عن معدل إنتاج الطاقة الهوائية. <b>معادلة Fick:</b>"),
 P("<code dir='ltr'>VO₂ = Q × (CaO₂ − CvO₂) = HR × SV × a-vO₂diff</code>"),
