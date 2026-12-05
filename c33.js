@@ -112,7 +112,7 @@ S.agility=[
 let raf=0,state=null;
 function totalOf(id){return S[id].reduce((a,s)=>a+s.d,0)}
 window.animHTML=function(id){const sc=S[id];if(!sc)return"";
- return `<div class="card animc" id="animbox" data-id="${id}"><h3>🎬 حركة الاختبار خطوة بخطوة</h3><svg id="animsvg" viewBox="0 0 360 190" role="img" aria-label="حركة توضيحية للاختبار" style="width:100%;height:auto;display:block;background:${BG};border:2px solid ${LN};border-radius:14px"></svg>
+ return `<div class="card animc" id="animbox" data-id="${id}"><h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 5h18v14H3zM7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4'/></svg> حركة الاختبار خطوة بخطوة</h3><svg id="animsvg" viewBox="0 0 360 190" role="img" aria-label="حركة توضيحية للاختبار" style="width:100%;height:auto;display:block;background:${BG};border:2px solid ${LN};border-radius:14px"></svg>
  <div id="animcap" style="min-height:48px;margin:8px 0 4px;font-size:16px;font-weight:700"></div>
  <div id="animchips" class="row" style="flex-wrap:wrap;gap:6px">${sc.map((s,i)=>`<button type="button" class="b s" data-st="${i}" style="min-width:38px;padding:6px 12px">${ar(i+1)}</button>`).join("")}</div>
  <div class="row" style="gap:6px;margin-top:6px"><button type="button" class="b" id="animplay">⏸ إيقاف</button><button type="button" class="b s" id="animprev">السابق</button><button type="button" class="b s" id="animnext">التالي</button></div>
