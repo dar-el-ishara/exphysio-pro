@@ -23,7 +23,7 @@ function blocks(bs){return bs.map(b=>{
  if(b.t==="note")return `<div class="note"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l10 18H2zM12 10v5M12 18h.01'/></svg>️ ${b.x}</div>`;
  if(b.t==="warn")return `<div class="warn"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg> ${b.x}</div>`;
  if(b.t==="fb")return `<div class="fb"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8l3 2-1 4h-4l-1-4zM12 8V3M15 10l5-2M14 14l3 5M10 14l-3 5M9 10L4 8'/></svg> <b>في كرة القدم:</b> ${b.x}</div>`;
- if(b.t==="table")return `<div class="tw"><table><tr>${b.x[0].map(h=>`<th>${h}</th>`).join("")}</tr>${b.x.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ if(b.t==="table")return `<div class="tw"><table><thead><tr>${b.x[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${b.x.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
  if(b.t==="viz")return `<div class="card" id="viz-${b.x}">${(VIZ[b.x]||(()=>"?"))()}</div>`;
  if(b.t==="calc")return `<div class="card">${calcHTML(b.x)}</div>`;
  return ""}).join("")}
