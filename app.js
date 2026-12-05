@@ -248,7 +248,7 @@ home(){const w=weak();const nextL=allLessons.find(l=>!S.done[l.id]);
  ${w.length?`<div class="note"><b>مواضيع ضعيفة تحتاج مراجعة:</b> ${w.map(x=>`<a href="#/quiz/${x.mod}">${esc(x.topic)}</a>`).join("، ")}</div>`:""}</div>
  <div class="card">${VIZ.body()}</div>
  <h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> المنهج</h3><div class="grid">${mods.map(modCard).join("")}</div>
- <div class="note">المحتوى تعليمي وليس استشارة طبية أو علاجية. القيم والمعادلات تقديرات تعليمية ما لم يُذكر أنها قياس معملي. اقرأ <a href="#/more/honest">ما هو الكامل وما هو الناقص</a>.</div>`},
+ `},
 curriculum(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> المنهج الدراسي</h2><div class="grid">${mods.map(modCard).join("")}</div>`},
 module(id){const m=modById(id);if(!m)return"غير موجود";
  return `<div class="card" style="border-top:5px solid ${m.c}"><h2>${m.ic} ${m.t}</h2><p>${m.d}</p>
@@ -347,7 +347,7 @@ function refsPage(){const types=[...new Set(D.refs.map(r=>r.type))];
 function glossPage(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> قاموس المصطلحات</h2><input id="gq" placeholder="ابحث بالعربي أو الإنجليزي"><div id="gl"></div>`}
 function glossList(q){q=norm(q||"");const l=D.terms.filter(t=>!q||norm(t.en+" "+t.ar+" "+t.d).includes(q));
  $("#gl").innerHTML=l.map(t=>`<div class="term card"><b>${esc(t.ar)}</b> <span class="en">${esc(t.en)}</span><br><small>النطق: ${esc(t.pr)}</small><br>${t.d}</div>`).join("")||"لا نتائج."}
-function honestPage(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg> الحالة الصادقة للتطبيق</h2><div class="card">${D.honest}</div>`}
+function honestPage(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg> الحالة الصادقة للتطبيق</h2><p><small>هذا التطبيق محتوى تعليمي، وليس استشارة طبية أو علاجية. القيم والمعادلات تقديرات تعليمية ما لم يُذكر أنها قياس معملي.</small></p><div class="card">${D.honest}</div>`}
 
 /* ---------- quiz ---------- */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
