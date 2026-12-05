@@ -456,10 +456,29 @@ function arNum(root){
 }
 function goBack(){if(history.length>1)history.back();else location.hash="#/home"}
 let numObs=null,numBusy=false,numRuns=0;
+var dfLast=0,dfTotal=0;
+function digitFloor(root){
+ dfLast=0;
+ if(!root)return 0;
+ try{
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT,null),el=w.currentNode;
+  while(el){
+   var cn=el.childNodes,has=false;
+   for(var i=0;i<cn.length;i++){var c=cn[i];if(c.nodeType===3&&/[\u0660-\u0669]/.test(c.nodeValue)){has=true;break}}
+   if(has&&el.classList&&!el.classList.contains("d18")){
+    var fs=parseFloat(getComputedStyle(el).fontSize)||0;
+    if(fs&&fs<18){dfLast++;if(!window.__noDigitFloor){el.style.fontSize="18px";el.classList.add("d18")}}
+   }
+   el=w.nextNode();
+  }
+ }catch(e){}
+ dfTotal+=dfLast;window.__dfLast=dfLast;
+ return dfLast;
+}
 function numSweep(){
  if(numBusy)return;
  numBusy=true;
- try{if(numObs)numObs.disconnect();arNum(V());isoCodes(V());numRuns++;}
+ try{if(numObs)numObs.disconnect();arNum(V());isoCodes(V());digitFloor(V());numRuns++;}
  catch(e){}
  finally{if(numObs)numObs.observe(V(),{childList:true,subtree:true,characterData:true});numBusy=false}
 }
