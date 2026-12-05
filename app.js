@@ -29,7 +29,7 @@ function blocks(bs){return bs.map(b=>{
  return ""}).join("")}
 function termsHTML(ids){if(!ids||!ids.length)return"";
  return `<div class="card"><h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> مصطلحات الدرس</h3>${ids.map(i=>{const t=D.terms.find(x=>x.id===i);if(!t)return"";
- return `<div class="term"><span class="en">${esc(t.en)}</span> — <b>${esc(t.ar)}</b> <small>(النطق: ${esc(t.pr)})</small><br><small>${t.d}</small></div>`}).join("")}</div>`}
+ return `<div class="term"><b>${esc(t.ar)}</b> <span class="en">${esc(t.en)}</span> <small>(النطق: ${esc(t.pr)})</small><br><small>${t.d}</small></div>`}).join("")}</div>`}
 
 /* ---------- visualizations ---------- */
 const VIZ={};
@@ -297,7 +297,7 @@ function refsPage(){const types=[...new Set(D.refs.map(r=>r.type))];
  ${types.map(t=>`<h3>${t}</h3>${D.refs.filter(r=>r.type===t).map(r=>`<div class="card"><b>${esc(r.title)}</b><br><small>${esc(r.auth)}</small><br>${esc(r.note)}<br><a href="${r.url}" target="_blank" rel="noopener"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/></svg> افتح المصدر</a></div>`).join("")}`).join("")}`}
 function glossPage(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> قاموس المصطلحات</h2><input id="gq" placeholder="ابحث بالعربي أو الإنجليزي"><div id="gl"></div>`}
 function glossList(q){q=norm(q||"");const l=D.terms.filter(t=>!q||norm(t.en+" "+t.ar+" "+t.d).includes(q));
- $("#gl").innerHTML=l.map(t=>`<div class="term card"><span class="en">${esc(t.en)}</span> — <b>${esc(t.ar)}</b><br><small>النطق: ${esc(t.pr)}</small><br>${t.d}</div>`).join("")||"لا نتائج."}
+ $("#gl").innerHTML=l.map(t=>`<div class="term card"><b>${esc(t.ar)}</b> <span class="en">${esc(t.en)}</span><br><small>النطق: ${esc(t.pr)}</small><br>${t.d}</div>`).join("")||"لا نتائج."}
 function honestPage(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg> الحالة الصادقة للتطبيق</h2><div class="card">${D.honest}</div>`}
 
 /* ---------- quiz ---------- */
