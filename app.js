@@ -23,7 +23,7 @@ function blocks(bs){return bs.map(b=>{
  if(b.t==="note")return `<div class="note"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l10 18H2zM12 10v5M12 18h.01'/></svg>️ ${b.x}</div>`;
  if(b.t==="warn")return `<div class="warn"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg> ${b.x}</div>`;
  if(b.t==="fb")return `<div class="fb"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8l3 2-1 4h-4l-1-4zM12 8V3M15 10l5-2M14 14l3 5M10 14l-3 5M9 10L4 8'/></svg> <b>في كرة القدم:</b> ${b.x}</div>`;
- if(b.t==="table")return `<table><tr>${b.x[0].map(h=>`<th>${h}</th>`).join("")}</tr>${b.x.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+ if(b.t==="table")return `<div class="tw"><table><tr>${b.x[0].map(h=>`<th>${h}</th>`).join("")}</tr>${b.x.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
  if(b.t==="viz")return `<div class="card" id="viz-${b.x}">${(VIZ[b.x]||(()=>"?"))()}</div>`;
  if(b.t==="calc")return `<div class="card">${calcHTML(b.x)}</div>`;
  return ""}).join("")}
@@ -208,7 +208,7 @@ module(id){const m=modById(id);if(!m)return"غير موجود";
  ${m.lessons.map((l,i)=>`<a class="card" style="display:block;text-decoration:none;color:var(--tx)" href="#/lesson/${l.id}"><b>${S.done[l.id]?"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg>":"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 4h16v16H4z'/></svg>"} ${i+1}. ${l.t}</b> <span class="pill">${l.lv}</span></a>`).join("")}`},
 lesson(id){const l=lessonById(id);if(!l)return"غير موجود";const m=modById(l.mod),i=m.lessons.findIndex(x=>x.id===id);
  const prev=m.lessons[i-1],next=m.lessons[i+1];
- return `<p><a href="#/module/${m.id}">← ${m.t}</a></p><div class="card" style="border-top:5px solid ${m.c}"><h2>${l.t}</h2> <span class="pill">${l.lv}</span>
+ return `<p><a href="#/module/${m.id}"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg> ${m.t}</a></p><div class="card" style="border-top:5px solid ${m.c}"><h2>${l.t}</h2> <span class="pill">${l.lv}</span>
  ${blocks(l.b)}
  ${l.key?`<div class="fb" style="background:rgba(11,111,184,.1);border-color:var(--pri)"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M14 10a4 4 0 1 0-1 2.5L21 20v-3h-3v-3h-3zM8 8h.01'/></svg> <b>أهم النقاط:</b><ul>${l.key.map(k=>`<li>${k}</li>`).join("")}</ul></div>`:""}
  ${l.src?`<div class="src"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8'/></svg> المصادر: ${l.src.map(s=>{const r=D.refs.find(x=>x.id===s);return r?`<a href="#/more/refs">${esc(r.short)}</a>`:""}).join("، ")}</div>`:""}
@@ -364,7 +364,7 @@ function route(){const h=location.hash.replace(/^#\/?/,"")||"home";const [p,a]=h
  bind();
  const t=$("#ttl"),h2=document.querySelector("#view h2"); document.querySelectorAll("#view > .card").forEach((c,i)=>{c.classList.add("sec");if(i%2)c.classList.add("acc")});arNum(V());
  if(t){const nm="فسيولوجيا التمرين برو";const tx=h2?h2.textContent.replace(/[\u2000-\u2BFF\uFE0F]|[\uD800-\uDBFF][\uDC00-\uDFFF]/g,"").trim():""; t.textContent=(p==="home"||!tx)?nm:tx;}}
-function bind(){initViz();if(window.animInit)animInit();
+function bind(){initViz();document.querySelectorAll('#view table').forEach(function(t){var n=t.rows[0]?t.rows[0].cells.length:0;if(n===2){t.querySelectorAll('tr>*:first-child').forEach(function(c){c.style.width='35%'});t.querySelectorAll('tr>*:nth-child(2)').forEach(function(c){c.style.width='65%'})}});if(window.animInit)animInit();
  document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>runCalc(b.dataset.run));
  const d=$("#doneBtn");if(d)d.onclick=()=>{const id=location.hash.split("/")[2];S.done[id]?delete S.done[id]:S.done[id]=Date.now();save();route()};
  if($("#qbox"))showQ();
