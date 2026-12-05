@@ -4,6 +4,53 @@ const D=window.D;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LS="epp_v1";
+
+/* ===== شاشة التعريف: النص كله هنا في ثابت واحد ===== */
+const APP_INTRO={
+ key:"epp_intro_v1",
+ t:"فسيولوجيا التمرين برو",
+ s:"مرجع عربي عملي لفسيولوجيا التمرين: تفهم استجابة الجسم للجهد، وتقرأ أرقام لاعبك، وتختار الحمل على أساس علمي.",
+ points:[
+  "٧٧ درساً موزّعة على ١٨ وحدة، من العضلة والتنفس إلى الهرمونات والتغذية والتأهيل.",
+  "حاسبات واختبارات ميدانية تحسب النتيجة وتفسّرها لك بحدودها.",
+  "كل معلومة لها مصدر مذكور، وما هو ناقص مكتوب بصراحة."
+ ],
+ btn:"ابدأ",
+ menu:"ما هذا التطبيق؟"
+};
+function introSeen(){try{return !!localStorage.getItem(APP_INTRO.key)}catch(e){return true}}
+/* ===== عزل الأكواد المركّبة (خطط/نتائج/تواريخ/نطاقات) ===== */
+function isoCodes(root){
+ if(!root)return;
+ const NUM='[\\u0660-\\u0669]{1,4}(?:\\.[\\u0660-\\u0669]{1,4})?';
+ const RE=new RegExp('(?<![\\u0660-\\u0669.])('+NUM+'(?:[-\\u2013]'+NUM+')+)(?![\\u0660-\\u0669.])','g');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),list=[];
+ let n;while(n=w.nextNode()){const p=n.parentNode;if(!p)continue;
+  if(/^(SCRIPT|STYLE|INPUT|TEXTAREA|TITLE)$/.test(p.nodeName))continue;
+  if(p.closest&&p.closest(".en,code,[dir=ltr],.iso"))continue;
+  RE.lastIndex=0;if(RE.test(n.nodeValue))list.push(n);}
+ for(const t of list){
+  const str=t.nodeValue;RE.lastIndex=0;
+  const frag=document.createDocumentFragment();let last=0,m;
+  while((m=RE.exec(str))){
+   if(m.index>last)frag.appendChild(document.createTextNode(str.slice(last,m.index)));
+   const parts=m[1].split(/[-\u2013]/);
+   const b=document.createElement("bdi");
+   b.className="iso"+((parts.length>=3&&str.trim()===m[1])?" plan":"");
+   b.textContent=m[1];frag.appendChild(b);last=m.index+m[1].length;}
+  if(last<str.length)frag.appendChild(document.createTextNode(str.slice(last)));
+  if(t.parentNode)t.parentNode.replaceChild(frag,t);}
+}
+function showIntro(){
+ if(document.getElementById("introOv"))return;
+ const o=document.createElement("div");o.className="intro";o.id="introOv";
+ o.innerHTML=`<div class="intro-card"><h2>${esc(APP_INTRO.t)}</h2><p>${esc(APP_INTRO.s)}</p><ul>${APP_INTRO.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="b" id="introGo">${esc(APP_INTRO.btn)}</button></div>`;
+ document.body.appendChild(o);document.body.classList.add("intro-open");
+ const g=document.getElementById("introGo");
+ if(g)g.onclick=()=>{try{localStorage.setItem(APP_INTRO.key,"1")}catch(e){}o.remove()};
+ arNum(o);
+}
+
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}
  S=Object.assign({done:{},scores:[],tests:[],loads:[],well:[],theme:"light",ans:{}},S||{})}
@@ -276,7 +323,8 @@ more(sub){if(sub==="refs")return refsPage();if(sub==="glossary")return glossPage
  <a class="mod" href="#/more/glossary"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg></span><b>القاموس والنطق</b></a>
  <a class="mod" href="#/progress"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4'/></svg></span><b>تقدمي</b></a>
  <a class="mod" href="#/more/honest"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg></span><b>ما هو كامل وما هو ناقص</b></a></div>
- <div class="card"><h3>المظهر</h3><button class="b s" id="themeBtn">تبديل الوضع الداكن / الفاتح</button></div>`}
+ <div class="card"><h3>المظهر</h3><button class="b s" id="themeBtn">تبديل الوضع الداكن / الفاتح</button></div>
+ <div class="card"><h3>عن التطبيق</h3><button class="b s" id="introBtn">${esc(APP_INTRO.menu)}</button></div>`}
 };
 function modCard(m){const d=m.lessons.filter(l=>S.done[l.id]).length;return `<a class="mod" href="#/module/${m.id}" style="--c:${m.c}"><span class="ic">${m.ic}</span><b>${m.t}</b><div class="bar"><i style="width:${d/m.lessons.length*100}%"></i></div><small>${d}/${m.lessons.length}</small></a>`}
 function nextLessonRec(){const l=allLessons.find(x=>!S.done[x.id]);return l?`الدرس التالي المقترح: <a href="#/lesson/${l.id}">${l.t}</a>`:"أنهيت كل الدروس. أعد اختبارات الوحدات للتثبيت."}
@@ -362,10 +410,10 @@ function route(){const h=location.hash.replace(/^#\/?/,"")||"home";const [p,a]=h
  const fn=pages[p]||pages.home;V().innerHTML=fn(a);window.scrollTo(0,0);
  document.querySelectorAll("nav.tabs a").forEach(x=>x.classList.toggle("on",x.dataset.t===({home:"home",curriculum:"curriculum",module:"curriculum",lesson:"curriculum",quiz:"curriculum",tools:"tools",calc:"tools",lab:"tools",test:"tools",monitor:"tools",vizlab:"tools",tutor:"tutor",progress:"progress",more:"progress"}[p]||"home")));
  bind();
- const t=$("#ttl"),h2=document.querySelector("#view h2"); document.querySelectorAll("#view > .card").forEach((c,i)=>{c.classList.add("sec");if(i%2)c.classList.add("acc")});arNum(V());
+ const t=$("#ttl"),h2=document.querySelector("#view h2"); document.querySelectorAll("#view > .card").forEach((c,i)=>{c.classList.add("sec");if(i%2)c.classList.add("acc")});arNum(V());isoCodes(V());
  if(t){const nm="فسيولوجيا التمرين برو";const tx=h2?h2.textContent.replace(/[\u2000-\u2BFF\uFE0F]|[\uD800-\uDBFF][\uDC00-\uDFFF]/g,"").trim():""; t.textContent=(p==="home"||!tx)?nm:tx;}}
 function bind(){initViz();document.querySelectorAll('#view table').forEach(function(t){var n=t.rows[0]?t.rows[0].cells.length:0;if(n===2){t.querySelectorAll('tr>*:first-child').forEach(function(c){c.style.width='35%'});t.querySelectorAll('tr>*:nth-child(2)').forEach(function(c){c.style.width='65%'})}});if(window.animInit)animInit();
- document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>runCalc(b.dataset.run));
+ document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>runCalc(b.dataset.run));const ib=$("#introBtn");if(ib)ib.onclick=showIntro;
  const d=$("#doneBtn");if(d)d.onclick=()=>{const id=location.hash.split("/")[2];S.done[id]?delete S.done[id]:S.done[id]=Date.now();save();route()};
  if($("#qbox"))showQ();
  const tk=$("#tk");if(tk)tk.onchange=()=>{S.labSel=tk.value;save();route()};
@@ -406,6 +454,6 @@ function arNum(root){
  }catch(e){}
 }
 function goBack(){if(history.length>1)history.back();else location.hash="#/home"}
-window.addEventListener("DOMContentLoaded",()=>{const bb=$("#btnBack"),bh=$("#btnHome");if(bb)bb.onclick=goBack;if(bh)bh.onclick=()=>{location.hash="#/home"};route();try{new MutationObserver(function(){arNum(V())}).observe(V(),{childList:true,subtree:true,characterData:true})}catch(e){}});
+window.addEventListener("DOMContentLoaded",()=>{const bb=$("#btnBack"),bh=$("#btnHome");if(bb)bb.onclick=goBack;if(bh)bh.onclick=()=>{location.hash="#/home"};route();if(!introSeen())showIntro();try{new MutationObserver(function(){arNum(V())}).observe(V(),{childList:true,subtree:true,characterData:true})}catch(e){}});
 window.addEventListener("error",e=>{const v=$("#view");if(v&&!v.dataset.err){v.dataset.err=1;v.insertAdjacentHTML("afterbegin",`<div class="warn">حدث خطأ غير متوقع: ${esc(e.message)}. أعد فتح الصفحة.</div>`)}});
 window.__epp={CALCS,runCalc,tutorReply,allLessons,mods,S:()=>S};
