@@ -1,8 +1,8 @@
 const addL=(m,l)=>D.modules.find(x=>x.id===m).lessons.push(l);
-R("racinais","Racinais 2015","Consensus recommendations on training and competing in the heat","Racinais S et al. Scand J Med Sci Sports 2015","https://pubmed.ncbi.nlm.nih.gov/25943653/","بيان إجماع (ملخص مجاني)","توصيات التدريب والمنافسة في الحر.");
-R("coyle","Coyle 2001","Cardiovascular drift during prolonged exercise: new perspectives","Coyle EF, González-Alonso J. Exerc Sport Sci Rev 2001","https://pubmed.ncbi.nlm.nih.gov/11337829/","مقال مراجعة محكّم","انجراف النبض مع الجهد الطويل.");
-R("borsheim","Børsheim 2003","Effect of exercise intensity, duration and mode on post-exercise oxygen consumption","Børsheim E, Bahr R. Sports Medicine 2003","https://pubmed.ncbi.nlm.nih.gov/14599232/","مقال مراجعة محكّم","استهلاك الأكسجين بعد الجهد (EPOC).");
-R("harper","Harper 2019","High-intensity acceleration and deceleration demands in elite team sports competitive match play","Harper DJ et al. Sports Medicine 2019","https://pubmed.ncbi.nlm.nih.gov/31506901/","مراجعة منهجية وتحليل تلوي","متطلبات التسارع والتباطؤ في رياضات الفريق.");
+R("racinais","Racinais 2015","Consensus recommendations on training and competing in the heat","Racinais S وزملاؤه Scand J Med Sci Sports 2015","https://pubmed.ncbi.nlm.nih.gov/25943653/","بيان إجماع (ملخص مجاني)","توصيات التدريب والمنافسة في الحر.");
+R("coyle","Coyle 2001","Cardiovascular drift during prolonged exercise: new perspectives","Coyle EF, González-Alonso J. دورية مراجعات علوم الرياضة والتمرين 2001","https://pubmed.ncbi.nlm.nih.gov/11337829/","مقال مراجعة محكّم","انجراف النبض مع الجهد الطويل.");
+R("borsheim","Børsheim 2003","Effect of exercise intensity, duration and mode on post-exercise oxygen consumption","Børsheim E, Bahr R. دورية الرياضة والطبicine 2003","https://pubmed.ncbi.nlm.nih.gov/14599232/","مقال مراجعة محكّم","استهلاك الأكسجين بعد الجهد (EPOC).");
+R("harper","Harper 2019","High-intensity acceleration and deceleration demands in elite team sports competitive match play","Harper DJ وزملاؤه دورية الرياضة والطبicine 2019","https://pubmed.ncbi.nlm.nih.gov/31506901/","مراجعة منهجية وتحليل تلوي","متطلبات التسارع والتباطؤ في رياضات الفريق.");
 R("ramadan","Ramadan 2019","Optimizing training and competition during the month of Ramadan: recommendations for a holistic and personalized approach for the fasting athletes","مراجعة محكّمة 2019","https://pubmed.ncbi.nlm.nih.gov/31691937/","مقال مراجعة محكّم (ملخص مجاني)","توصيات عامة للرياضي الصائم.");
 T("epoc","EPOC","استهلاك الأكسجين الزائد بعد الجهد","إي بي أو سي","ارتفاع استهلاك الأكسجين بعد التمرين فوق مستوى الراحة.");
 T("o2def","Oxygen deficit","عجز الأكسجين","أوكسيجن ديفيسِت","الفرق بين الطلب على الطاقة الهوائية والاستهلاك الفعلي في بداية الجهد.");
@@ -29,7 +29,7 @@ UL("عند استخدام مناطق النبض في جلسة طويلة قد ي
 FB("في الصيف تتحرك نفس الجلسة إلى مناطق نبض أعلى؛ قلل الشدة أو أضف راحات وماء.")],
 ["النبض يرتفع وSV ينخفض في الجهد الطويل الحار.","النبض وحده لا يكفي في الجلسات الطويلة.","اجمع النبض مع RPE."],["drift"],["coyle"]));
 addL("football",L("fb-6","التسارع والتباطؤ وتغيير الاتجاه","Acceleration, deceleration & COD",ADV,[
-P("المباراة مليئة بتسارعات وتباطؤات بشدة عالية. تظهر مراجعة منهجية (Harper et al., 2019) أن هذه الأفعال تمثل جزءاً مهماً من متطلبات رياضات الفريق."),
+P("المباراة مليئة بتسارعات وتباطؤات بشدة عالية. تظهر مراجعة منهجية (Harper وزملاؤه, 2019) أن هذه الأفعال تمثل جزءاً مهماً من متطلبات رياضات الفريق."),
 UL("التسارع يحتاج قوة تفجيرية وإنتاج قوة بسرعة (RFD).","التباطؤ وتغيير الاتجاه يتطلبان انقباضات إهلية قوية في الفخذ الأمامي والخلفي والأوتار، ويرتبطان بالتعب العضلي بعد المباراة.","تدريب القوة اللامركزية والتقنية الصحيحة قد يحسن تحمل هذه الأحمال؛ يجب تدرجه لأنه يسبب DOMS."),
 WARN("لا تبدأ تدريب كبح وتغيير اتجاه مكثفاً فجأة بعد فترة راحة؛ زد الحمل تدريجياً."),
 FB("نفس المسافة الكلية قد تعطي حملاً مختلفاً إذا كان فيها تباطؤات أكثر.")],
