@@ -1,6 +1,6 @@
 (function(){
 var P={
-book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM6 19h13",
+book:"M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6",
 flask:"M9 3h6M10 3v6L5 19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l-5-10V3M8 15h8",
 cap:"M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5",
 trophy:"M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4",
@@ -13,7 +13,7 @@ trend:"M3 20h18M5 16l4-5 4 3 6-8",
 bars:"M5 20V12M10 20V6M15 20V10M20 20V4",
 trash:"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
 toolbox:"M3 8h18v12H3zM9 8V5h6v3M3 13h18",
-robot:"M5 8h14v11H5zM12 4v4M9 13h.01M15 13h.01M9 17h6",
+robot:"M6 9h12a1 1 0 0 1 1 1v8H5v-8a1 1 0 0 1 1-1zM12 5v4M9 13h.01M15 13h.01M9 16h6M2 12v3M22 12v3",
 warn:"M12 3l10 18H2zM12 10v5M12 18h.01",
 ball:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8l3 2-1 4h-4l-1-4zM12 8V3M15 10l5-2M14 14l3 5M10 14l-3 5M9 10L4 8",
 bolt:"M13 2L4 14h7l-1 8 9-12h-7z",
@@ -41,9 +41,10 @@ flame:"M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z",
 face:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 10h.01M15 10h.01M12 15v1",
 thermo:"M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v7",
 bandage:"M4 15L15 4a3.5 3.5 0 0 1 5 5L9 20a3.5 3.5 0 0 1-5-5zM9 9l6 6",
-wind:"M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"
+wind:"M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8",
+check:"M4 12.5l5 5L20 6.5"
 };
-var M={"📚":"book","📖":"book","📘":"book","🧪":"flask","🎓":"cap","🏆":"trophy","💪":"dumbbell","❤":"heart","🧮":"calc","❌":"x","🛑":"x","📝":"pencil","📈":"trend","📊":"bars","🗑":"trash","🧰":"toolbox","🤖":"robot","⚠":"warn","⚽":"ball","⚡":"bolt","🧠":"brain","🫁":"lungs","📐":"ruler","📎":"clip","🎞":"film","➕":"plus","🌓":"contrast","🏠":"home","🧍":"person","🧒":"person","💧":"drop","🍽":"fork","🍎":"apple","🎉":"star","⬜":"square","🔑":"key","🛌":"bed","⚙":"gear","🔗":"link","⇌":"swap","🏃":"run","🔥":"flame","😮":"face","🌡":"thermo","🩹":"bandage","💨":"wind"};
+var M={"📚":"book","📖":"book","📘":"book","🧪":"flask","🎓":"cap","🏆":"trophy","💪":"dumbbell","❤":"heart","🧮":"calc","❌":"x","🛑":"x","📝":"pencil","📈":"trend","📊":"bars","🗑":"trash","🧰":"toolbox","🤖":"robot","⚠":"warn","⚽":"ball","⚡":"bolt","🧠":"brain","🫁":"lungs","📐":"ruler","📎":"clip","🎞":"film","➕":"plus","🌓":"contrast","🏠":"home","🧍":"person","🧒":"person","💧":"drop","🍽":"fork","🍎":"apple","🎉":"star","⬜":"square","🔑":"key","🛌":"bed","⚙":"gear","🔗":"link","⇌":"swap","🏃":"run","🔥":"flame","😮":"face","🌡":"thermo","🩹":"bandage","💨":"wind","✓":"check","🎬":"film","🎥":"film","✔":"check"};
 var RE=/(?:[\u2B00-\u2BFF\u2600-\u27BF\u21CC]|[\u{1F000}-\u{1FAFF}])\uFE0F?/gu;
 function svg(n,ns,extra){var e=document.createElementNS("http://www.w3.org/2000/svg","svg");e.setAttribute("viewBox","0 0 24 24");e.setAttribute("class","ico");e.setAttribute("aria-hidden","true");var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",P[n]||P.square);e.appendChild(p);return e}
 function key(m){return m.replace(/\uFE0F/g,"")}
