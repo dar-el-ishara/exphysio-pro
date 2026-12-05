@@ -20,20 +20,20 @@ function blocks(bs){return bs.map(b=>{
  if(b.t==="p")return `<p>${b.x}</p>`;
  if(b.t==="h")return `<h3>${b.x}</h3>`;
  if(b.t==="ul")return `<ul>${b.x.map(i=>`<li>${i}</li>`).join("")}</ul>`;
- if(b.t==="note")return `<div class="note">⚠️ ${b.x}</div>`;
- if(b.t==="warn")return `<div class="warn">🛑 ${b.x}</div>`;
- if(b.t==="fb")return `<div class="fb">⚽ <b>في كرة القدم:</b> ${b.x}</div>`;
+ if(b.t==="note")return `<div class="note"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l10 18H2zM12 10v5M12 18h.01'/></svg>️ ${b.x}</div>`;
+ if(b.t==="warn")return `<div class="warn"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg> ${b.x}</div>`;
+ if(b.t==="fb")return `<div class="fb"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8l3 2-1 4h-4l-1-4zM12 8V3M15 10l5-2M14 14l3 5M10 14l-3 5M9 10L4 8'/></svg> <b>في كرة القدم:</b> ${b.x}</div>`;
  if(b.t==="table")return `<table><tr>${b.x[0].map(h=>`<th>${h}</th>`).join("")}</tr>${b.x.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
  if(b.t==="viz")return `<div class="card" id="viz-${b.x}">${(VIZ[b.x]||(()=>"?"))()}</div>`;
  if(b.t==="calc")return `<div class="card">${calcHTML(b.x)}</div>`;
  return ""}).join("")}
 function termsHTML(ids){if(!ids||!ids.length)return"";
- return `<div class="card"><h3>📖 مصطلحات الدرس</h3>${ids.map(i=>{const t=D.terms.find(x=>x.id===i);if(!t)return"";
+ return `<div class="card"><h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> مصطلحات الدرس</h3>${ids.map(i=>{const t=D.terms.find(x=>x.id===i);if(!t)return"";
  return `<div class="term"><span class="en">${esc(t.en)}</span> — <b>${esc(t.ar)}</b> <small>(النطق: ${esc(t.pr)})</small><br><small>${t.d}</small></div>`}).join("")}</div>`}
 
 /* ---------- visualizations ---------- */
 const VIZ={};
-VIZ.energy=()=>{return `<h3>⚡ منحنى مساهمة أنظمة الطاقة (رسم توضيحي)</h3>
+VIZ.energy=()=>{return `<h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M13 2L4 14h7l-1 8 9-12h-7z'/></svg> منحنى مساهمة أنظمة الطاقة (رسم توضيحي)</h3>
 <svg viewBox="0 0 340 210" id="enSvg" style="width:100%">
 <rect x="35" y="10" width="295" height="150" fill="none" stroke="var(--bd)"/>
 <path d="M35 12 C60 12 70 60 100 110 S150 158 180 160" fill="none" stroke="var(--atp)" stroke-width="3"/>
@@ -55,24 +55,24 @@ const ENP=[[0,"1 ثانية","نظام ATP-PCr هو الأعلى مساهمة ف
 [70,"10 دقائق","النظام الهوائي (Oxidative) هو المسيطر على إنتاج ATP."],
 [86,"30 دقيقة – ساعة","الهوائي هو المصدر الرئيسي، والدهون تزيد مساهمتها كلما قلّت الشدة وطالت المدة."],
 [100,"ساعتان فأكثر","جهد طويل بشدة أقل: النظام الهوائي، مع أهمية المخزون من الجلايكوجين والتغذية والسوائل."]];
-VIZ.sarc=()=>`<h3>💪 السارْكومير (وحدة الانقباض)</h3><svg viewBox="0 0 320 150" id="sarSvg" style="width:100%"></svg>
+VIZ.sarc=()=>`<h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12'/></svg> السارْكومير (وحدة الانقباض)</h3><svg viewBox="0 0 320 150" id="sarSvg" style="width:100%"></svg>
 <label>طول السارْكومير: <b id="sarT"></b></label><input type="range" dir="ltr" id="sarR" min="0" max="100" value="20">
 <div class="res" id="sarTxt"></div>
 <div class="note">رسم تعليمي مبسط. الأطوال الحقيقية بالميكرون تختلف، ولا نعرض أرقاماً هنا.</div>`;
-VIZ.heart=()=>`<h3>❤️ دورة القلب (رسم مبسط)</h3><svg viewBox="0 0 300 220" id="hSvg" style="width:100%"></svg>
+VIZ.heart=()=>`<h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z'/></svg>️ دورة القلب (رسم مبسط)</h3><svg viewBox="0 0 300 220" id="hSvg" style="width:100%"></svg>
 <div class="row"><button class="b s" data-hp="0">انبساط (Diastole)</button><button class="b s" data-hp="1">انقباض الأذينين</button><button class="b s" data-hp="2">انقباض البطينين</button></div>
 <div class="res" id="hTxt"></div>`;
-VIZ.body=()=>`<h3>🧍 خريطة أجهزة الجسم أثناء الجهد (اضغط على العضو)</h3>
+VIZ.body=()=>`<h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 8v7M8 11h8M12 15l-3 6M12 15l3 6'/></svg> خريطة أجهزة الجسم أثناء الجهد (اضغط على العضو)</h3>
 <svg viewBox="0 0 220 300" id="bodySvg" style="width:100%;max-height:340px">
 <circle cx="110" cy="40" r="26" fill="#8fb8d8"/><rect x="82" y="68" width="56" height="110" rx="22" fill="#8fb8d8"/>
 <rect x="46" y="72" width="24" height="95" rx="11" fill="#8fb8d8"/><rect x="150" y="72" width="24" height="95" rx="11" fill="#8fb8d8"/>
 <rect x="84" y="176" width="24" height="115" rx="11" fill="#8fb8d8"/><rect x="112" y="176" width="24" height="115" rx="11" fill="#8fb8d8"/>
-<g data-o="brain" style="cursor:pointer"><circle cx="110" cy="38" r="15" fill="#f4b8c8"/><text x="110" y="42" font-size="11" text-anchor="middle">🧠</text></g>
-<g data-o="lungs" style="cursor:pointer"><ellipse cx="92" cy="105" rx="13" ry="22" fill="#f08080"/><ellipse cx="128" cy="105" rx="13" ry="22" fill="#f08080"/><text x="110" y="110" font-size="11" text-anchor="middle">🫁</text></g>
-<g data-o="heart" style="cursor:pointer"><circle cx="112" cy="122" r="11" fill="#c0392b"/><text x="112" y="127" font-size="12" text-anchor="middle">❤️</text></g>
-<g data-o="muscle" style="cursor:pointer"><rect x="86" y="200" width="20" height="60" rx="9" fill="#d35400"/><rect x="114" y="200" width="20" height="60" rx="9" fill="#d35400"/><text x="110" y="235" font-size="11" text-anchor="middle">💪</text></g>
-<g data-o="skin" style="cursor:pointer"><rect x="48" y="90" width="20" height="40" rx="9" fill="#5dade2"/><text x="58" y="115" font-size="11" text-anchor="middle">💧</text></g>
-<g data-o="gut" style="cursor:pointer"><rect x="94" y="148" width="32" height="22" rx="9" fill="#e6b84c"/><text x="110" y="164" font-size="11" text-anchor="middle">🍽</text></g>
+<g data-o="brain" style="cursor:pointer"><circle cx="110" cy="38" r="15" fill="#f4b8c8"/><path transform='translate(100.7,29.9) scale(0.779)' d='M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
+<g data-o="lungs" style="cursor:pointer"><ellipse cx="92" cy="105" rx="13" ry="22" fill="#f08080"/><ellipse cx="128" cy="105" rx="13" ry="22" fill="#f08080"/><path transform='translate(100.7,97.9) scale(0.779)' d='M12 4v9M11 8C8 8 5 12 4 17c0 3 3 3 5 1l2-3M13 8c3 0 6 4 7 9 0 3-3 3-5 1l-2-3' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
+<g data-o="heart" style="cursor:pointer"><circle cx="112" cy="122" r="11" fill="#c0392b"/><text x="112" y="127" font-size="12" text-anchor="middle">️</text></g>
+<g data-o="muscle" style="cursor:pointer"><rect x="86" y="200" width="20" height="60" rx="9" fill="#d35400"/><rect x="114" y="200" width="20" height="60" rx="9" fill="#d35400"/><path transform='translate(100.7,222.9) scale(0.779)' d='M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
+<g data-o="skin" style="cursor:pointer"><rect x="48" y="90" width="20" height="40" rx="9" fill="#5dade2"/><path transform='translate(48.6,102.9) scale(0.779)' d='M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
+<g data-o="gut" style="cursor:pointer"><rect x="94" y="148" width="32" height="22" rx="9" fill="#e6b84c"/><path transform='translate(100.7,151.9) scale(0.779)' d='M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
 </svg><div class="res" id="bodyTxt">اختر عضواً لترى دوره أثناء التمرين.</div>`;
 const BODY={brain:["الجهاز العصبي المركزي","يرسل أوامر التجنيد العضلي، وينظم التنفس والدورة الدموية، ويسهم في الإحساس بالتعب.","neuro-1"],
 lungs:["الجهاز التنفسي","يزيد التهوية (Ventilation) لتبادل O₂ و CO₂.","resp-1"],
@@ -106,7 +106,7 @@ const num=(id)=>{const v=$("#"+id).value.trim().replace(",",".");return v===""?N
 const CALCS={
 hrmax:{t:"HRmax التقديري",en:"Estimated maximal heart rate",f:[["age","العمر","سنة",5,90]],
  fn:v=>{const tan=208-0.7*v.age,fox=220-v.age;return `<b>${fmt(tan,0)}</b> نبضة/د (معادلة Tanaka)<br>للمقارنة: <b>${fmt(fox,0)}</b> نبضة/د (220 − العمر)<div class="note">تقدير إحصائي لمتوسط مجموعة، وليس قياساً لك. الفرق الفردي قد يصل إلى عشر نبضات أو أكثر. المعادلتان وُضعتا من بيانات بالغين، ولا تُستخدمان بحذر مع الأطفال. القياس الميداني أو المعملي أدق.</div>`},
- form:"HRmax = 208 − 0.7 × العمر (Tanaka et al., 2001) ، والقديمة: 220 − العمر"},
+ form:"HRmax = 208 − 0.7 × العمر (Tanaka وزملاؤه, 2001) ، والقديمة: 220 − العمر"},
 hrz:{t:"مناطق النبض",en:"Heart-rate zones",f:[["hrmax","HRmax (مقاس أو مقدر)","نبضة/د",120,230],["hrrest","النبض وقت الراحة (اختياري لطريقة Karvonen)","نبضة/د",30,100,1]],
  fn:v=>{const z=[[50,60,"استشفاء/خفيف جدا"],[60,70,"خفيف"],[70,80,"متوسط"],[80,90,"شديد"],[90,100,"شديد جداً"]];let h="";
   if(Number.isFinite(v.hrrest)){if(v.hrrest>=v.hrmax)return "ERR:النبض وقت الراحة يجب أن يكون أقل من HRmax.";
@@ -128,13 +128,13 @@ cooper:{t:"اختبار كوبر 12 دقيقة → VO₂max تقديري",en:"Co
  form:"VO₂max ≈ (المسافة بالمتر − 504.9) ÷ 44.73 (معادلة كوبر الشائعة للبالغين)"},
 rock:{t:"اختبار روكبورت للمشي (بالغون)",en:"روكبورت 1-mile walk",f:[["wt","كتلة الجسم","كجم",35,200,.1],["age","العمر (الدراسة الأصلية 30–69)","سنة",18,79],["sex","الجنس: 1 = ذكر ، 0 = أنثى","",0,1,1],["tm","زمن مشي 1 ميل (1609 م)","دقيقة",8,30,.01],["hr","النبض عند نهاية المشي","نبضة/د",60,220]],
  fn:v=>{if(v.sex!==0&&v.sex!==1)return"ERR:الجنس يجب أن يكون 0 أو 1.";const lb=v.wt*2.20462;const r=132.853-0.0769*lb-0.3877*v.age+6.315*v.sex-3.2649*v.tm-0.1565*v.hr;return `VO₂max التقديري = <b>${fmt(r,1)}</b> مل/كجم/د`+(v.age<30||v.age>69?`<div class="warn">العمر خارج مدى الدراسة الأصلية (30–69). النتيجة أقل موثوقية.</div>`:"")+`<div class="note">تقدير من عينة بالغين. غير مناسب للأطفال والناشئين.</div>`},
- form:"VO₂max = 132.853 − 0.0769×الوزن(رطل) − 0.3877×العمر + 6.315×الجنس − 3.2649×الزمن(د) − 0.1565×HR (Kline et al., 1987)"},
+ form:"VO₂max = 132.853 − 0.0769×الوزن(رطل) − 0.3877×العمر + 6.315×الجنس − 3.2649×الزمن(د) − 0.1565×HR (Kline وزملاؤه, 1987)"},
 uth:{t:"نسبة النبض",en:"HRmax/HRrest method",f:[["hrmax","HRmax (مقاس)","نبضة/د",120,230],["hrrest","نبض الراحة","نبضة/د",30,100]],
  fn:v=>{if(v.hrrest>=v.hrmax)return"ERR:نبض الراحة يجب أن يكون أقل من HRmax.";return `VO₂max التقديري = <b>${fmt(15.3*v.hrmax/v.hrrest,1)}</b> مل/كجم/د<div class="note">فكرة الطريقة أن VO₂max يتناسب مع النسبة HRmax÷HRrest. تقدير تقريبي وليس قياساً، وخطؤه الفردي ملحوظ. HRmax الأفضل أن يكون مقاساً.</div>`},
- form:"VO₂max ≈ 15.3 × (HRmax ÷ HRrest) (Uth et al., 2004)"},
+ form:"VO₂max ≈ 15.3 × (HRmax ÷ HRrest) (Uth وزملاؤه, 2004)"},
 yoyo:{t:"اختبار اليويو المتقطع IR1 → VO₂max تقديري",en:"اختبار اليويو المتقطع IR1 estimate",f:[["d","إجمالي المسافة","متر",40,4000,20]],
  fn:v=>{if(v.d%20!==0)return"ERR:مسافة اليويو تُحسب بمضاعفات 20 م (كل مكوك 2×20 م = 40 م؛ الأرقام المسجلة تكون مضاعفات 40 عادة).";return `VO₂max التقديري = <b>${fmt(0.0084*v.d+36.4,1)}</b> مل/كجم/د<div class="note">المعادلة نُشرت من دراسة على بالغين مدرّبين، وغير موصى باستخدامها كقياس للأطفال. الاختبار نفسه يقيس القدرة على الجري المتقطع، والمسافة هي النتيجة الأهم للمقارنة.</div>`},
- form:"VO₂max ≈ 0.0084 × المسافة(م) + 36.4 (Bangsbo et al., 2008)"},
+ form:"VO₂max ≈ 0.0084 × المسافة(م) + 36.4 (بانغسبو وزملاؤه, 2008)"},
 spd:{t:"السرعة من المسافة والزمن",en:"Speed from distance/time",f:[["d","المسافة","متر",1,20000,.1],["t","الزمن","ثانية",0.5,7200,.01]],
  fn:v=>`السرعة = <b>${fmt(v.d/v.t,2)}</b> م/ث = <b>${fmt(v.d/v.t*3.6,1)}</b> كم/س`,form:"v = d ÷ t ؛ كم/س = م/ث × 3.6"},
 jump:{t:"ارتفاع القفز من زمن الطيران",en:"Jump height (flight time)",f:[["t","زمن الطيران","ثانية",0.1,1.2,.001]],
@@ -144,21 +144,21 @@ wing:{t:"وينجيت: القدرة والتعب",en:"وينجيت power",f:[["l
  form:"القدرة (واط) = الحمل(كجم)×9.81×مسافة الدورة×الدورات ÷ الزمن ؛ مؤشر التعب = (أعلى − أقل) ÷ أعلى × 100"},
 rsa:{t:"اختبار تكرار العدو (RSA)",en:"Repeated sprint ability",f:[["times","أزمنة العدوات (ثواني) مفصولة بفواصل","ثانية",0,0]],text:true,
  fn:v=>{const a=String(v.times).split(/[,،\s;]+/).filter(Boolean).map(Number);if(a.length<2)return"ERR:أدخل عدوتين على الأقل.";if(a.some(x=>!(x>0.5&&x<60)))return"ERR:كل زمن يجب أن يكون رقماً بين 0.5 و 60 ثانية.";const best=Math.min(...a),sum=a.reduce((x,y)=>x+y,0),dec=100*(sum/(best*a.length)-1);return `عدد العدوات: ${a.length}<br>أفضل زمن: <b>${fmt(best,2)}</b> ث ، متوسط: <b>${fmt(sum/a.length,2)}</b> ث ، المجموع: <b>${fmt(sum,2)}</b> ث<br>نسبة التراجع (Sdec) = <b>${fmt(dec,1)}</b>%<div class="note">قارن بنفس اللاعب وبنفس البروتوكول فقط (عدد العدوات والمسافة والراحة).</div>`},
- form:"Sdec% = 100 × (مجموع الأزمنة ÷ (أفضل زمن × العدد) − 1) (Glaister et al., 2008)"},
+ form:"Sdec% = 100 × (مجموع الأزمنة ÷ (أفضل زمن × العدد) − 1) (جليستر وزملاؤه, 2008)"},
 hrr:{t:"استشفاء النبض",en:"Heart-rate recovery",f:[["pk","النبض عند نهاية الجهد","نبضة/د",80,230],["r1","النبض بعد دقيقة راحة","نبضة/د",40,220]],
  fn:v=>{if(v.r1>v.pk)return"ERR:نبض بعد الدقيقة لا يجب أن يزيد عن نبض نهاية الجهد في هذه الحالة.";return `HRR(1 د) = <b>${fmt(v.pk-v.r1,0)}</b> نبضة<div class="note">كل لاعب يقارَن بنفسه عبر الزمن بنفس شدة الجهد ونفس وضع الراحة. تأثر الاستشفاء بالحرارة والجفاف والنوم والتوتر. لا نعطي حدوداً للتشخيص.</div>`},form:"HRR = HR(نهاية الجهد) − HR(بعد 1 دقيقة)"},
 srpe:{t:"حمل الجلسة (sRPE)",en:"Session RPE load",f:[["rpe","RPE (مقياس CR10: 0–10)","",0,10,.5],["min","مدة الجلسة","دقيقة",5,300,1]],
- fn:v=>`حمل الجلسة = <b>${fmt(v.rpe*v.min,0)}</b> وحدة اعتباطية (AU)`,form:"حمل الجلسة = RPE × المدة بالدقائق (Foster et al., 2001)"},
+ fn:v=>`حمل الجلسة = <b>${fmt(v.rpe*v.min,0)}</b> وحدة اعتباطية (AU)`,form:"حمل الجلسة = RPE × المدة بالدقائق (فوستر وزملاؤه, 2001)"},
 sweat:{t:"معدل التعرق ونسبة فقد الوزن",en:"Sweat rate",f:[["pre","الوزن قبل","كجم",15,150,.01],["post","الوزن بعد (بنفس الملابس وبعد المسح)","كجم",15,150,.01],["fl","السوائل المشروبة","لتر",0,5,.01],["ur","البول أثناء الجلسة","لتر",0,2,.01],["min","مدة الجلسة","دقيقة",10,300,1]],
  fn:v=>{const loss=v.pre-v.post+v.fl-v.ur;if(loss<-1)return"ERR:الأرقام غير منطقية (الوزن بعد أعلى جداً من قبل).";const pct=(v.pre-v.post)/v.pre*100;return `معدل التعرق = <b>${fmt(loss/(v.min/60),2)}</b> لتر/ساعة<br>نسبة تغير كتلة الجسم = <b>${fmt(pct,1)}</b>%`+(pct>=2?`<div class="warn">فقد كتلة الجسم 2% أو أكثر يُعد جفافاً أثناء الجهد في توصيات ACSM ويؤثر على الأداء. اشرب بحسب الخطة وراقب الأعراض.</div>`:"")+`<div class="note">1 كجم ≈ 1 لتر ماء تقريباً. المعدل يتغير مع الحرارة والشدة وارتداء الملابس.</div>`},form:"عرق (لتر) = وزن قبل − وزن بعد + سوائل − بول ؛ المعدل = عرق ÷ الساعات"},
 beep:{t:"اختبار البيب: المسافة المقطوعة",en:"20 m shuttle distance",f:[["sh","إجمالي المكاكيك المكتملة (كل مكوك = 20 م)","مكوك",1,300,1]],
- fn:v=>`المسافة = <b>${fmt(v.sh*20,0)}</b> م`+`<div class="note">تحويل المستوى/المكوك إلى VO₂max يحتاج جدولاً أو معادلة Léger الأصلية حسب العمر والبروتوكول، ولا نقدّم رقماً لا نتأكد منه. سجّل المستوى والمكوك ثم قارن بنفس اللاعب.</div>`,form:"المسافة = عدد المكاكيك × 20 م"}
+ fn:v=>`المسافة = <b>${fmt(v.sh*20,0)}</b> م`+`<div class="note">تحويل المستوى/المكوك إلى VO₂max يحتاج جدولاً أو معادلة ليجيه الأصلية حسب العمر والبروتوكول، ولا نقدّم رقماً لا نتأكد منه. سجّل المستوى والمكوك ثم قارن بنفس اللاعب.</div>`,form:"المسافة = عدد المكاكيك × 20 م"}
 };
 const calcOrder=["hrmax","hrz","co","fick","vo2c","cooper","rock","uth","yoyo","beep","spd","jump","wing","rsa","hrr","srpe","sweat"];
 function calcHTML(id){const c=CALCS[id];if(!c)return"";
- return `<div data-calc="${id}"><h3>🧮 ${c.t}</h3>`+
+ return `<div data-calc="${id}"><h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 3h12v18H6zM9 7h6M9 11h2M13 11h2M9 15h2M13 15h2'/></svg> ${c.t}</h3>`+
  c.f.map(f=>f[0]==="times"?`<label>${f[1]}</label><input id="c-${id}-${f[0]}" placeholder="مثال: 6.9, 7.0, 7.1" dir="ltr">`:`<label>${f[1]}${f[2]?` (${f[2]})`:""}</label><input id="c-${id}-${f[0]}" type="number" inputmode="decimal" step="${f[5]||"any"}" min="${f[3]}" max="${f[4]}" dir="ltr">`).join("")+
- `<button class="b g" data-run="${id}">احسب</button><div class="res" id="r-${id}" style="display:none"></div><div class="src">📐 ${c.form}</div></div>`}
+ `<button class="b g" data-run="${id}">احسب</button><div class="res" id="r-${id}" style="display:none"></div><div class="src"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 17L17 3l4 4L7 21zM8 12l2 2M11 9l2 2M14 6l2 2'/></svg> ${c.form}</div></div>`}
 function runCalc(id){const c=CALCS[id],box=$("#r-"+id),v={};let err=null;
  for(const f of c.f){const el=$(`#c-${id}-${f[0]}`);if(f[0]==="times"){v.times=el.value;if(!el.value.trim())err="أدخل الأزمنة.";continue}
   const raw=el.value.trim().replace(",",".");const x=raw===""?NaN:Number(raw);
@@ -168,8 +168,8 @@ function runCalc(id){const c=CALCS[id],box=$("#r-"+id),v={};let err=null;
   if(x<f[3]||x>f[4]){err=`القيمة خارج المدى المنطقي (${f[3]} إلى ${f[4]}) في: ${f[1]}`;break}
   v[f[0]]=x}
  box.style.display="block";
- if(err){box.innerHTML=`<span class="err">❌ ${err}</span>`;return}
- const o=c.fn(v);box.innerHTML=typeof o==="string"&&o.startsWith("ERR:")?`<span class="err">❌ ${o.slice(4)}</span>`:o}
+ if(err){box.innerHTML=`<span class="err"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg> ${err}</span>`;return}
+ const o=c.fn(v);box.innerHTML=typeof o==="string"&&o.startsWith("ERR:")?`<span class="err"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg> ${o.slice(4)}</span>`:o}
 
 /* ---------- tests registry ---------- */
 const TESTS=[
@@ -194,69 +194,69 @@ function weak(){const m={};S.scores.forEach(s=>{(m[s.topic]=m[s.topic]||{n:0,ok:
  return Object.entries(m).filter(([k,x])=>x.n>=2&&x.ok/x.n<0.6).map(([k,x])=>({topic:k,mod:x.mod,rate:x.ok/x.n}))}
 const pages={
 home(){const w=weak();const nextL=allLessons.find(l=>!S.done[l.id]);
- return `<div class="card"><h2>🎓 جامعة فسيولوجيا التمرين</h2><p>منصة عربية تعليمية لفسيولوجيا التمرين وعلوم الرياضة، من الصفر حتى المستوى المتقدم، مع تطبيق كروي.</p>
+ return `<div class="card"><h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'/></svg> جامعة فسيولوجيا التمرين</h2><p>منصة عربية تعليمية لفسيولوجيا التمرين وعلوم الرياضة، من الصفر حتى المستوى المتقدم، مع تطبيق كروي.</p>
  <div class="bar"><i style="width:${pct()}%"></i></div><small>أنجزت ${doneN()} من ${total} درساً (${pct()}%)</small>
- ${nextL?`<p><a class="b" href="#/lesson/${nextL.id}">▶ أكمل: ${nextL.t}</a></p>`:"<p>🎉 أنهيت كل الدروس!</p>"}
+ ${nextL?`<p><a class="b" href="#/lesson/${nextL.id}">▶ أكمل: ${nextL.t}</a></p>`:"<p><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.5 6.4 20.2 8 13.8 3 9.5 9.5 9z'/></svg> أنهيت كل الدروس!</p>"}
  ${w.length?`<div class="note"><b>مواضيع ضعيفة تحتاج مراجعة:</b> ${w.map(x=>`<a href="#/quiz/${x.mod}">${esc(x.topic)}</a>`).join("، ")}</div>`:""}</div>
  <div class="card">${VIZ.body()}</div>
- <h3>📚 المنهج</h3><div class="grid">${mods.map(modCard).join("")}</div>
+ <h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> المنهج</h3><div class="grid">${mods.map(modCard).join("")}</div>
  <div class="note">المحتوى تعليمي وليس استشارة طبية أو علاجية. القيم والمعادلات تقديرات تعليمية ما لم يُذكر أنها قياس معملي. اقرأ <a href="#/more/honest">ما هو الكامل وما هو الناقص</a>.</div>`},
-curriculum(){return `<h2>📚 المنهج الدراسي</h2><div class="grid">${mods.map(modCard).join("")}</div>`},
+curriculum(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> المنهج الدراسي</h2><div class="grid">${mods.map(modCard).join("")}</div>`},
 module(id){const m=modById(id);if(!m)return"غير موجود";
  return `<div class="card" style="border-top:5px solid ${m.c}"><h2>${m.ic} ${m.t}</h2><p>${m.d}</p>
- <a class="b g" href="#/quiz/${m.id}">📝 اختبار الوحدة (${(D.quiz[m.id]||[]).length} سؤال)</a></div>
- ${m.lessons.map((l,i)=>`<a class="card" style="display:block;text-decoration:none;color:var(--tx)" href="#/lesson/${l.id}"><b>${S.done[l.id]?"✓":"⬜"} ${i+1}. ${l.t}</b> <span class="pill">${l.lv}</span></a>`).join("")}`},
+ <a class="b g" href="#/quiz/${m.id}"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20h4L19 9l-4-4L4 16zM13 7l4 4'/></svg> اختبار الوحدة (${(D.quiz[m.id]||[]).length} سؤال)</a></div>
+ ${m.lessons.map((l,i)=>`<a class="card" style="display:block;text-decoration:none;color:var(--tx)" href="#/lesson/${l.id}"><b>${S.done[l.id]?"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg>":"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 4h16v16H4z'/></svg>"} ${i+1}. ${l.t}</b> <span class="pill">${l.lv}</span></a>`).join("")}`},
 lesson(id){const l=lessonById(id);if(!l)return"غير موجود";const m=modById(l.mod),i=m.lessons.findIndex(x=>x.id===id);
  const prev=m.lessons[i-1],next=m.lessons[i+1];
  return `<p><a href="#/module/${m.id}">← ${m.t}</a></p><div class="card" style="border-top:5px solid ${m.c}"><h2>${l.t}</h2> <span class="pill">${l.lv}</span>
  ${blocks(l.b)}
- ${l.key?`<div class="fb" style="background:rgba(11,111,184,.1);border-color:var(--pri)">🔑 <b>أهم النقاط:</b><ul>${l.key.map(k=>`<li>${k}</li>`).join("")}</ul></div>`:""}
- ${l.src?`<div class="src">📎 المصادر: ${l.src.map(s=>{const r=D.refs.find(x=>x.id===s);return r?`<a href="#/more/refs">${esc(r.short)}</a>`:""}).join("، ")}</div>`:""}
- <button class="b g" id="doneBtn">${S.done[id]?"✓ تم الإنجاز (اضغط للإلغاء)":"✓ أنهيت هذا الدرس"}</button></div>
+ ${l.key?`<div class="fb" style="background:rgba(11,111,184,.1);border-color:var(--pri)"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M14 10a4 4 0 1 0-1 2.5L21 20v-3h-3v-3h-3zM8 8h.01'/></svg> <b>أهم النقاط:</b><ul>${l.key.map(k=>`<li>${k}</li>`).join("")}</ul></div>`:""}
+ ${l.src?`<div class="src"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8'/></svg> المصادر: ${l.src.map(s=>{const r=D.refs.find(x=>x.id===s);return r?`<a href="#/more/refs">${esc(r.short)}</a>`:""}).join("، ")}</div>`:""}
+ <button class="b g" id="doneBtn">${S.done[id]?"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg> تم الإنجاز (اضغط للإلغاء)":"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg> أنهيت هذا الدرس"}</button></div>
  ${termsHTML(l.terms)}
- <div class="row">${prev?`<a class="b s" href="#/lesson/${prev.id}">→ ${prev.t}</a>`:""}${next?`<a class="b" href="#/lesson/${next.id}">${next.t} ←</a>`:`<a class="b" href="#/quiz/${m.id}">📝 اختبار الوحدة</a>`}</div>`},
-tools(){return `<h2>🧰 الأدوات</h2><div class="grid">
- <a class="mod" href="#/calc" style="--c:var(--pri2)"><span class="ic">🧮</span><b>الحاسبات (${calcOrder.length})</b></a>
- <a class="mod" href="#/lab" style="--c:var(--pri)"><span class="ic">🧪</span><b>مختبر الاختبارات وتسجيل النتائج</b></a>
- <a class="mod" href="#/monitor" style="--c:var(--acc)"><span class="ic">📈</span><b>مراقبة التدريب والحمل</b></a>
- <a class="mod" href="#/vizlab" style="--c:var(--aer)"><span class="ic">🎞</span><b>الرسوم التفاعلية</b></a>
- <a class="mod" href="#/more/glossary" style="--c:var(--gly)"><span class="ic">📖</span><b>قاموس المصطلحات</b></a></div>`},
-calc(){return `<h2>🧮 الحاسبات</h2><div class="note">كل الحاسبات تتحقق من المدخلات وتعرض المعادلة والمصدر. النتائج تقديرات تعليمية وليست قياسات طبية.</div>${calcOrder.map(i=>`<div class="card">${calcHTML(i)}</div>`).join("")}`},
-vizlab(){return `<h2>🎞 الرسوم التفاعلية</h2><div class="card">${VIZ.energy()}</div><div class="card">${VIZ.sarc()}</div><div class="card">${VIZ.heart()}</div><div class="card">${VIZ.body()}</div>`},
+ <div class="row">${prev?`<a class="b s" href="#/lesson/${prev.id}">→ ${prev.t}</a>`:""}${next?`<a class="b" href="#/lesson/${next.id}">${next.t} ←</a>`:`<a class="b" href="#/quiz/${m.id}"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20h4L19 9l-4-4L4 16zM13 7l4 4'/></svg> اختبار الوحدة</a>`}</div>`},
+tools(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 8h18v12H3zM9 8V5h6v3M3 13h18'/></svg> الأدوات</h2><div class="grid">
+ <a class="mod" href="#/calc" style="--c:var(--pri2)"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 3h12v18H6zM9 7h6M9 11h2M13 11h2M9 15h2M13 15h2'/></svg></span><b>الحاسبات (${calcOrder.length})</b></a>
+ <a class="mod" href="#/lab" style="--c:var(--pri)"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 3h6M10 3v6L5 19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l-5-10V3M8 15h8'/></svg></span><b>مختبر الاختبارات وتسجيل النتائج</b></a>
+ <a class="mod" href="#/monitor" style="--c:var(--acc)"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 20h18M5 16l4-5 4 3 6-8'/></svg></span><b>مراقبة التدريب والحمل</b></a>
+ <a class="mod" href="#/vizlab" style="--c:var(--aer)"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 5h18v14H3zM7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4'/></svg></span><b>الرسوم التفاعلية</b></a>
+ <a class="mod" href="#/more/glossary" style="--c:var(--gly)"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg></span><b>قاموس المصطلحات</b></a></div>`},
+calc(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 3h12v18H6zM9 7h6M9 11h2M13 11h2M9 15h2M13 15h2'/></svg> الحاسبات</h2><div class="note">كل الحاسبات تتحقق من المدخلات وتعرض المعادلة والمصدر. النتائج تقديرات تعليمية وليست قياسات طبية.</div>${calcOrder.map(i=>`<div class="card">${calcHTML(i)}</div>`).join("")}`},
+vizlab(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 5h18v14H3zM7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4'/></svg> الرسوم التفاعلية</h2><div class="card">${VIZ.energy()}</div><div class="card">${VIZ.sarc()}</div><div class="card">${VIZ.heart()}</div><div class="card">${VIZ.body()}</div>`},
 lab(){const sel=S.labSel||"cooper";const t=TESTS.find(x=>x[0]===sel);
  const players=[...new Set(S.tests.map(x=>x.p))];
  const rows=S.tests.filter(x=>x.k===sel).sort((a,b)=>a.d.localeCompare(b.d));
  const byP={};rows.forEach(r=>(byP[r.p]=byP[r.p]||[]).push(r));
- return `<h2>🧪 مختبر الاختبارات</h2>
+ return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 3h6M10 3v6L5 19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l-5-10V3M8 15h8'/></svg> مختبر الاختبارات</h2>
  <div class="card"><h3>سجّل نتيجة</h3>
  <label>الاختبار</label><select id="tk">${TESTS.map(x=>`<option value="${x[0]}" ${x[0]===sel?"selected":""}>${x[1]}</option>`).join("")}</select>
  <label>اسم اللاعب / الكود (يُخزّن على جهازك فقط)</label><input id="tp" list="pl" placeholder="مثال: لاعب 1"><datalist id="pl">${players.map(p=>`<option value="${esc(p)}">`).join("")}</datalist>
  <div class="row"><div><label>التاريخ</label><input id="td" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div><label>النتيجة (${t[2]})</label><input id="tv" type="number" step="any" inputmode="decimal" dir="ltr"></div></div>
  <label>ملاحظة (ظروف الاختبار: حرارة، ملعب...)</label><input id="tn">
  <button class="b g" id="tadd">حفظ</button><div class="err" id="terr"></div></div>
- <div class="card"><h3>📊 ${t[1]}</h3>${rows.length?Object.entries(byP).map(([p,a])=>`<h4>${esc(p)} ${a.some(x=>x.demo)?'<span class="pill">تجريبي</span>':""}</h4>${lineChart(a.map(r=>({x:r.d.slice(5),y:r.v})),t[2])}${a.length>1?cmpText(a,t):""}`).join(""):"لا نتائج بعد لهذا الاختبار."}
+ <div class="card"><h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 20V12M10 20V6M15 20V10M20 20V4'/></svg> ${t[1]}</h3>${rows.length?Object.entries(byP).map(([p,a])=>`<h4>${esc(p)} ${a.some(x=>x.demo)?'<span class="pill">تجريبي</span>':""}</h4>${lineChart(a.map(r=>({x:r.d.slice(5),y:r.v})),t[2])}${a.length>1?cmpText(a,t):""}`).join(""):"لا نتائج بعد لهذا الاختبار."}
  <div class="note">المقارنة هنا بين نتائج نفس اللاعب في نفس الاختبار فقط. لا نعرض معايير عامة لأن المعايير تعتمد على العمر والجنس والبروتوكول، ولا تُطبق معايير الكبار على الأطفال.</div></div>
  <div class="card"><h3>كل السجلات</h3>${S.tests.length?`<table><tr><th>التاريخ</th><th>اللاعب</th><th>الاختبار</th><th>النتيجة</th><th></th></tr>${S.tests.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(r=>`<tr><td>${r.d}</td><td>${esc(r.p)}</td><td>${(TESTS.find(x=>x[0]===r.k)||[0,r.k])[1]}</td><td dir="ltr">${r.v}</td><td><button class="b r" data-deltest="${r.id}">حذف</button></td></tr>`).join("")}</table>`:"لا سجلات."}
- <button class="b s" id="tdemo">➕ تحميل بيانات تجريبية</button> <button class="b r" id="tdemoDel">🗑 حذف التجريبية فقط</button></div>
- <h3>📘 بطاقات شرح الاختبارات</h3><div class="grid">${D.testcards.map(c=>`<a class="mod" href="#/test/${c.id}"><b>${c.t}</b></a>`).join("")}</div>`},
+ <button class="b s" id="tdemo"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 5v14M5 12h14'/></svg> تحميل بيانات تجريبية</button> <button class="b r" id="tdemoDel"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/></svg> حذف التجريبية فقط</button></div>
+ <h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> بطاقات شرح الاختبارات</h3><div class="grid">${D.testcards.map(c=>`<a class="mod" href="#/test/${c.id}"><b>${c.t}</b></a>`).join("")}</div>`},
 test(id){const c=D.testcards.find(x=>x.id===id);if(!c)return"غير موجود";
  return `<p><a href="#/lab">← المختبر</a></p><div class="card"><h2>${c.t}</h2><span class="pill">${c.cat}</span>
  <table>${[["الهدف",c.purpose],["المعدات",c.equip],["البروتوكول",c.proto],["وحدة القياس",c.unit],["الحساب",c.calc],["التفسير",c.interp],["حدود الاختبار",c.lim],["احتياطات السلامة",c.safe]].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>
  ${window.animHTML?animHTML(c.id):""}${window.vidHTML?vidHTML(c.id):""}
  ${window.stepArt?stepArt(c.id):""}
  ${c.calcId?`<div class="card">${calcHTML(c.calcId)}</div>`:""}
- ${c.src?`<div class="src">📎 ${c.src}</div>`:""}</div>`},
+ ${c.src?`<div class="src"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8'/></svg> ${c.src}</div>`:""}</div>`},
 monitor(){const L=S.loads.slice().sort((a,b)=>a.d.localeCompare(b.d));
  const week=weekSummary();
- return `<h2>📈 مراقبة التدريب</h2>
+ return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 20h18M5 16l4-5 4 3 6-8'/></svg> مراقبة التدريب</h2>
  <div class="card"><h3>سجّل جلسة (sRPE)</h3><div class="row"><div><label>التاريخ</label><input id="ld" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div><label>RPE (0–10)</label><input id="lr" type="number" min="0" max="10" step="0.5" dir="ltr"></div><div><label>المدة (دقيقة)</label><input id="lm" type="number" min="5" max="300" dir="ltr"></div></div>
  <button class="b g" id="ladd">إضافة</button><div class="err" id="lerr"></div>
- <div class="src">📐 الحمل = RPE × الدقائق (Foster et al., 2001). RPE مقياس شخصي: يُسأل اللاعب بعد 20–30 دقيقة من انتهاء الجلسة ليعكس الجلسة كلها.</div></div>
+ <div class="src"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 17L17 3l4 4L7 21zM8 12l2 2M11 9l2 2M14 6l2 2'/></svg> الحمل = RPE × الدقائق (فوستر وزملاؤه, 2001). RPE مقياس شخصي: يُسأل اللاعب بعد 20–30 دقيقة من انتهاء الجلسة ليعكس الجلسة كلها.</div></div>
  <div class="card"><h3>ملخص الأسبوع الأخير (آخر 7 أيام ميلادية)</h3>${week}</div>
  <div class="card"><h3>سجل الجلسات</h3>${L.length?barChart(L.slice(-14).map(x=>({x:x.d+(x.demo?" (تجريبي)":""),y:x.rpe*x.min})),"AU"):"لا جلسات."}
  ${L.length?`<table><tr><th>التاريخ</th><th>RPE</th><th>دقائق</th><th>الحمل</th><th></th></tr>${L.slice().reverse().map(x=>`<tr><td>${x.d}</td><td>${x.rpe}</td><td>${x.min}</td><td>${x.rpe*x.min}</td><td><button class="b r" data-delload="${x.id}">حذف</button></td></tr>`).join("")}</table>`:""}
- <button class="b s" id="ldemo">➕ بيانات تجريبية</button> <button class="b r" id="ldemoDel">🗑 حذف التجريبية فقط</button></div>
- <div class="card"><h3>🛌 جاهزية يومية (مؤشرات ذاتية)</h3><p>قيّم 1 (سيئ جداً) إلى 5 (ممتاز). المقارنة بخط الأساس الشخصي للاعب، لا بحدود عامة.</p>
+ <button class="b s" id="ldemo"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 5v14M5 12h14'/></svg> بيانات تجريبية</button> <button class="b r" id="ldemoDel"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/></svg> حذف التجريبية فقط</button></div>
+ <div class="card"><h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11h.01'/></svg> جاهزية يومية (مؤشرات ذاتية)</h3><p>قيّم 1 (سيئ جداً) إلى 5 (ممتاز). المقارنة بخط الأساس الشخصي للاعب، لا بحدود عامة.</p>
  <div class="row"><div><label>النوم</label><input id="w1" type="number" min="1" max="5" dir="ltr"></div><div><label>الإجهاد العضلي</label><input id="w2" type="number" min="1" max="5" dir="ltr"></div><div><label>المزاج</label><input id="w3" type="number" min="1" max="5" dir="ltr"></div><div><label>التعب العام</label><input id="w4" type="number" min="1" max="5" dir="ltr"></div></div>
  <button class="b g" id="wadd">حفظ</button><div class="err" id="werr"></div>${wellView()}
  <div class="note">الاستبيان الذاتي أداة مساعدة، وليس تشخيصاً. الانخفاض عن المتوسط الشخصي لعدة أيام سبب لمحادثة مع اللاعب وضبط الحمل، لا لقرار آلي.</div></div>
@@ -265,17 +265,17 @@ quiz(id){return quizPage(id)},
 tutor(){return tutorPage()},
 progress(){const sc=S.scores,ok=sc.filter(x=>x.ok).length;const w=weak();
  const perMod=mods.map(m=>{const ls=m.lessons,d=ls.filter(l=>S.done[l.id]).length;const qs=sc.filter(s=>s.mod===m.id);return {m,d,n:ls.length,q:qs.length,ok:qs.filter(x=>x.ok).length}});
- return `<h2>🏆 تقدمي</h2><div class="card"><b>الدروس:</b> ${doneN()}/${total} (${pct()}%)<div class="bar"><i style="width:${pct()}%"></i></div><br><b>الأسئلة المجابة:</b> ${sc.length} — صحيح ${ok}${sc.length?` (${Math.round(ok/sc.length*100)}%)`:""}</div>
+ return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4'/></svg> تقدمي</h2><div class="card"><b>الدروس:</b> ${doneN()}/${total} (${pct()}%)<div class="bar"><i style="width:${pct()}%"></i></div><br><b>الأسئلة المجابة:</b> ${sc.length} — صحيح ${ok}${sc.length?` (${Math.round(ok/sc.length*100)}%)`:""}</div>
  <div class="card"><h3>حسب الوحدة</h3>${perMod.map(p=>`<div style="margin:8px 0"><a href="#/module/${p.m.id}">${p.m.ic} ${p.m.t}</a><br><small>دروس ${p.d}/${p.n} — أسئلة ${p.ok}/${p.q}</small><div class="bar"><i style="width:${p.d/p.n*100}%"></i></div></div>`).join("")}</div>
- <div class="card"><h3>المواضيع الضعيفة</h3>${w.length?w.map(x=>`<p>⚠️ ${esc(x.topic)} — نجاح ${Math.round(x.rate*100)}% <a href="#/quiz/${x.mod}">راجع واختبر</a></p>`).join(""):"لا يوجد (يظهر الموضوع هنا بعد إجابتين على الأقل مع نجاح أقل من 60%)."}</div>
+ <div class="card"><h3>المواضيع الضعيفة</h3>${w.length?w.map(x=>`<p><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l10 18H2zM12 10v5M12 18h.01'/></svg>️ ${esc(x.topic)} — نجاح ${Math.round(x.rate*100)}% <a href="#/quiz/${x.mod}">راجع واختبر</a></p>`).join(""):"لا يوجد (يظهر الموضوع هنا بعد إجابتين على الأقل مع نجاح أقل من 60%)."}</div>
  <div class="card"><h3>توصية المراجعة</h3>${w.length?"ابدأ بالمواضيع أعلاه ثم أعد اختبار الوحدة.":(nextLessonRec())}</div>
- <div class="card"><button class="b r" id="resetAll">🗑 مسح كل بياناتي (دروس، نتائج، سجلات)</button></div>`},
+ <div class="card"><button class="b r" id="resetAll"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/></svg> مسح كل بياناتي (دروس، نتائج، سجلات)</button></div>`},
 more(sub){if(sub==="refs")return refsPage();if(sub==="glossary")return glossPage();if(sub==="honest")return honestPage();
- return `<h2>⚙️ المزيد</h2><div class="grid">
- <a class="mod" href="#/more/refs"><span class="ic">📚</span><b>المراجع العلمية</b></a>
- <a class="mod" href="#/more/glossary"><span class="ic">📖</span><b>القاموس والنطق</b></a>
- <a class="mod" href="#/progress"><span class="ic">🏆</span><b>تقدمي</b></a>
- <a class="mod" href="#/more/honest"><span class="ic">✓</span><b>ما هو كامل وما هو ناقص</b></a></div>
+ return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/></svg>️ المزيد</h2><div class="grid">
+ <a class="mod" href="#/more/refs"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg></span><b>المراجع العلمية</b></a>
+ <a class="mod" href="#/more/glossary"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg></span><b>القاموس والنطق</b></a>
+ <a class="mod" href="#/progress"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4'/></svg></span><b>تقدمي</b></a>
+ <a class="mod" href="#/more/honest"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg></span><b>ما هو كامل وما هو ناقص</b></a></div>
  <div class="card"><h3>المظهر</h3><button class="b s" id="themeBtn">تبديل الوضع الداكن / الفاتح</button></div>`}
 };
 function modCard(m){const d=m.lessons.filter(l=>S.done[l.id]).length;return `<a class="mod" href="#/module/${m.id}" style="--c:${m.c}"><span class="ic">${m.ic}</span><b>${m.t}</b><div class="bar"><i style="width:${d/m.lessons.length*100}%"></i></div><small>${d}/${m.lessons.length}</small></a>`}
@@ -288,17 +288,17 @@ function weekSummary(){const end=new Date();const days=[];for(let i=6;i>=0;i--){
  const mean=tot/7,sd=Math.sqrt(ld.reduce((s,x)=>s+(x-mean)**2,0)/6);const mono=sd>0?mean/sd:NaN;
  return `<table><tr><th>اليوم</th>${days.map(d=>`<th>${d.slice(5)}</th>`).join("")}</tr><tr><td>الحمل</td>${ld.map(x=>`<td>${x}</td>`).join("")}</tr></table>
  المجموع الأسبوعي: <b>${fmt(tot,0)}</b> AU ، المتوسط اليومي: ${fmt(mean,0)}<br>الرتابة (Monotony) = ${Number.isFinite(mono)?fmt(mono,2):"غير معرّفة (الانحراف المعياري 0)"} ، الإجهاد (Strain) = ${Number.isFinite(mono)?fmt(tot*mono,0):"-"}
- <div class="note">الرتابة = المتوسط ÷ الانحراف المعياري للأحمال اليومية، والإجهاد = المجموع × الرتابة (Foster 1998). هي مؤشرات وصفية، ولا توجد حدود عالمية تؤكد الإصابة أو الإفراط في التدريب.</div>`}
+ <div class="note">الرتابة = المتوسط ÷ الانحراف المعياري للأحمال اليومية، والإجهاد = المجموع × الرتابة (فوستر 1998). هي مؤشرات وصفية، ولا توجد حدود عالمية تؤكد الإصابة أو الإفراط في التدريب.</div>`}
 function wellView(){const w=S.well.slice(-7);if(!w.length)return"<p>لا تسجيلات بعد.</p>";
  const avg=w.reduce((s,x)=>s+x.s,0)/w.length;const last=w[w.length-1];
  return `${lineChart(w.map(x=>({x:x.d.slice(5),y:x.s})),"المجموع (4–20)")}<p>آخر تسجيل: ${last.s} من 20 — متوسط آخر ${w.length} تسجيلات: ${fmt(avg,1)}.</p>`}
 function refsPage(){const types=[...new Set(D.refs.map(r=>r.type))];
- return `<h2>📚 المراجع العلمية</h2><div class="note">كل رابط هنا فتحناه وتأكدنا أنه صفحة المرجع المقصود وقت بناء التطبيق. نميّز بين: كتاب مفتوح (OpenStax)، أبحاث محكّمة (ملخصها في PubMed)، وبيانات موقف الجمعيات. دروس التطبيق ملخصات تعليمية بصياغتنا، ولا تنسخ نصوص هذه المراجع. بعض الأبحاث قد يتطلب اشتراكاً لقراءة النص الكامل؛ الملخص متاح مجاناً.</div>
- ${types.map(t=>`<h3>${t}</h3>${D.refs.filter(r=>r.type===t).map(r=>`<div class="card"><b>${esc(r.title)}</b><br><small>${esc(r.auth)}</small><br>${esc(r.note)}<br><a href="${r.url}" target="_blank" rel="noopener">🔗 افتح المصدر</a></div>`).join("")}`).join("")}`}
-function glossPage(){return `<h2>📖 قاموس المصطلحات</h2><input id="gq" placeholder="ابحث بالعربي أو الإنجليزي"><div id="gl"></div>`}
+ return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> المراجع العلمية</h2><div class="note">كل رابط هنا فتحناه وتأكدنا أنه صفحة المرجع المقصود وقت بناء التطبيق. نميّز بين: كتاب مفتوح (كتاب التشريح ووظائف الأعضاء المفتوح)، أبحاث محكّمة (ملخصها في PubMed)، وبيانات موقف الجمعيات. دروس التطبيق ملخصات تعليمية بصياغتنا، ولا تنسخ نصوص هذه المراجع. بعض الأبحاث قد يتطلب اشتراكاً لقراءة النص الكامل؛ الملخص متاح مجاناً.</div>
+ ${types.map(t=>`<h3>${t}</h3>${D.refs.filter(r=>r.type===t).map(r=>`<div class="card"><b>${esc(r.title)}</b><br><small>${esc(r.auth)}</small><br>${esc(r.note)}<br><a href="${r.url}" target="_blank" rel="noopener"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/></svg> افتح المصدر</a></div>`).join("")}`).join("")}`}
+function glossPage(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg> قاموس المصطلحات</h2><input id="gq" placeholder="ابحث بالعربي أو الإنجليزي"><div id="gl"></div>`}
 function glossList(q){q=norm(q||"");const l=D.terms.filter(t=>!q||norm(t.en+" "+t.ar+" "+t.d).includes(q));
  $("#gl").innerHTML=l.map(t=>`<div class="term card"><span class="en">${esc(t.en)}</span> — <b>${esc(t.ar)}</b><br><small>النطق: ${esc(t.pr)}</small><br>${t.d}</div>`).join("")||"لا نتائج."}
-function honestPage(){return `<h2>✓ الحالة الصادقة للتطبيق</h2><div class="card">${D.honest}</div>`}
+function honestPage(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg> الحالة الصادقة للتطبيق</h2><div class="card">${D.honest}</div>`}
 
 /* ---------- quiz ---------- */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -308,13 +308,13 @@ function quizPage(id){const pool=id==="final"?Object.entries(D.quiz).flatMap(([m
  if(!pool.length)return"لا أسئلة.";
  const n=Math.min(id==="final"?20:10,pool.length);
  QZ={id,items:shuffle(pool).slice(0,n),i:0,ok:0};
- return `<h2>📝 ${id==="final"?"الاختبار الشامل":"اختبار: "+(m?m.t:"")}</h2><div id="qbox"></div>`}
+ return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 20h4L19 9l-4-4L4 16zM13 7l4 4'/></svg> ${id==="final"?"الاختبار الشامل":"اختبار: "+(m?m.t:"")}</h2><div id="qbox"></div>`}
 function showQ(){const q=QZ.items[QZ.i],box=$("#qbox");
  if(!q){const r=Math.round(QZ.ok/QZ.items.length*100);box.innerHTML=`<div class="card"><h3>النتيجة: ${QZ.ok}/${QZ.items.length} (${r}%)</h3><p>${r>=80?"ممتاز! تقدر تنتقل للوحدة التالية.":r>=60?"جيد. راجع الأسئلة التي أخطأت فيها.":"تحتاج مراجعة للدروس ثم إعادة الاختبار."}</p><a class="b" href="#/quiz/${QZ.id}">إعادة بأسئلة مختلفة</a> <a class="b s" href="#/progress">تقدمي</a></div>`;return}
  const head=`<div class="card"><small>سؤال ${QZ.i+1} من ${QZ.items.length} — ${esc(q.topic)}${q.ty==="case"?" — دراسة حالة":""}</small>${q.sc?`<div class="note">${q.sc}</div>`:""}<h3>${q.q}</h3>`;
  const fin=(ok)=>{S.scores.push({id:q.id||q.q.slice(0,20),mod:q.mod,topic:q.topic,ok,ts:Date.now()});if(ok)QZ.ok++;save()};
  const nextBtn=`<button class="b" id="qnext">${QZ.i+1<QZ.items.length?"التالي ←":"عرض النتيجة"}</button>`;
- const showEx=(ok,extra)=>{$("#qex").innerHTML=`<div class="res">${ok?"✓ إجابة صحيحة":"❌ إجابة غير صحيحة"}${extra||""}<br>${q.e}</div>${nextBtn}`;$("#qnext").onclick=()=>{QZ.i++;showQ()}};
+ const showEx=(ok,extra)=>{$("#qex").innerHTML=`<div class="res">${ok?"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg> إجابة صحيحة":"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg> إجابة غير صحيحة"}${extra||""}<br>${q.e}</div>${nextBtn}`;$("#qnext").onclick=()=>{QZ.i++;showQ()}};
  if(q.ty==="num"){box.innerHTML=head+`<input id="qn" type="number" step="any" dir="ltr" inputmode="decimal" placeholder="الإجابة${q.u?" ("+q.u+")":""}"><button class="b g" id="qgo">تحقق</button><div id="qex"></div></div>`;
   $("#qgo").onclick=()=>{const x=Number(($("#qn").value||"").replace(",","."));if(!$("#qn").value.trim()||!Number.isFinite(x)){$("#qex").innerHTML='<span class="err">أدخل رقماً.</span>';return}
    const ok=Math.abs(x-q.a)<=(q.tol||0.01);$("#qgo").disabled=true;fin(ok);showEx(ok,ok?"":`<br>الإجابة الصحيحة: <b>${q.a}</b> ${q.u||""}`)};return}
@@ -352,7 +352,7 @@ function tutorReply(q){const n=norm(q);
  let out="";if(t)out+=`<b>${esc(t.en)}</b> = ${esc(t.ar)} (${esc(t.pr)}): ${t.d}<br><br>`;
  if(fl.length){const f=fl[0].l;const ps=f.b.filter(b=>b.t==="p").slice(0,2).map(b=>strip(b.x));out+=`<b>من درس «${f.t}»:</b><br>${ps.join("<br>")}${f.key?`<ul>${f.key.slice(0,4).map(k=>`<li>${k}</li>`).join("")}</ul>`:""}<a href="#/lesson/${f.id}">افتح الدرس كاملاً</a>${fl.length>1?"<br>دروس ذات صلة: "+fl.slice(1).map(x=>`<a href="#/lesson/${x.l.id}">${x.l.t}</a>`).join("، "):""}`}
  return out+`<br><small>الإجابة مقتبسة من دروس التطبيق (محتوى مراجَع بالمصادر)، وليست توليداً حراً.</small>`}
-function tutorPage(){return `<h2>🤖 مدرّس الفسيولوجيا</h2><div class="note">مدرّس مجاني يعمل بدون إنترنت: يبحث في دروس التطبيق ويلخص ويولّد أسئلة ويقترح مساراً. هو ليس نموذج ذكاء اصطناعي توليدياً، ولا يخترع معلومات أو مراجع. إذا لم يجد إجابة يقول ذلك.</div>
+function tutorPage(){return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 9h12a1 1 0 0 1 1 1v8H5v-8a1 1 0 0 1 1-1zM12 5v4M9 13h.01M15 13h.01M9 16h6M2 12v3M22 12v3'/></svg> مدرّس الفسيولوجيا</h2><div class="note">مدرّس مجاني يعمل بدون إنترنت: يبحث في دروس التطبيق ويلخص ويولّد أسئلة ويقترح مساراً. هو ليس نموذج ذكاء اصطناعي توليدياً، ولا يخترع معلومات أو مراجع. إذا لم يجد إجابة يقول ذلك.</div>
  <div class="card"><div class="tut" id="tchat"><div class="msg a">اسألني: «اشرح ATP»، «قارن بين الهوائي واللاهوائي»، «ملخص مراجعة اللاكتات»، «اختبرني في القلب»، «اقترح لي مسار»، «فسر نتيجة كوبر».</div></div>
  <div class="row" style="margin-top:6px"><input id="tq" placeholder="اكتب سؤالك..."><button class="b" id="tgo" style="flex:0 0 80px">إرسال</button></div>
  <div class="row"><button class="b s tq">قارن بين الهوائي واللاهوائي</button><button class="b s tq">اقترح لي مسار تعلم</button><button class="b s tq">اختبرني</button><button class="b s tq">اشرح VO2max</button></div></div>`}
@@ -362,7 +362,7 @@ function route(){const h=location.hash.replace(/^#\/?/,"")||"home";const [p,a]=h
  const fn=pages[p]||pages.home;V().innerHTML=fn(a);window.scrollTo(0,0);
  document.querySelectorAll("nav.tabs a").forEach(x=>x.classList.toggle("on",x.dataset.t===({home:"home",curriculum:"curriculum",module:"curriculum",lesson:"curriculum",quiz:"curriculum",tools:"tools",calc:"tools",lab:"tools",test:"tools",monitor:"tools",vizlab:"tools",tutor:"tutor",progress:"progress",more:"progress"}[p]||"home")));
  bind();
- const t=$("#ttl"),h2=document.querySelector("#view h2"); document.querySelectorAll("#view > .card").forEach((c,i)=>{c.classList.add("sec");if(i%2)c.classList.add("acc")});
+ const t=$("#ttl"),h2=document.querySelector("#view h2"); document.querySelectorAll("#view > .card").forEach((c,i)=>{c.classList.add("sec");if(i%2)c.classList.add("acc")});arNum(V());
  if(t){const nm="فسيولوجيا التمرين برو";const tx=h2?h2.textContent.replace(/[\u2000-\u2BFF\uFE0F]|[\uD800-\uDBFF][\uDC00-\uDFFF]/g,"").trim():""; t.textContent=(p==="home"||!tx)?nm:tx;}}
 function bind(){initViz();if(window.animInit)animInit();
  document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>runCalc(b.dataset.run));
@@ -391,7 +391,21 @@ function bind(){initViz();if(window.animInit)animInit();
 }
 function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.theme;save()}
 window.addEventListener("hashchange",route);
+var ARD="٠١٢٣٤٥٦٧٨٩";
+function arNum(root){
+ if(!root)return;
+ try{
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+  while(n=w.nextNode()){
+   var v=n.nodeValue;if(!v||v.indexOf("0")<0&&!/[1-9]/.test(v))continue;
+   var p=n.parentNode;if(!p)continue;
+   if(/^(SCRIPT|STYLE|INPUT|TEXTAREA|TITLE)$/.test(p.nodeName))continue;
+   if(p.closest&&p.closest(".en,code,[dir=ltr]"))continue;
+   list.push(n)}
+  for(var i=0;i<list.length;i++)list[i].nodeValue=list[i].nodeValue.replace(/[0-9]/g,function(d){return ARD[+d]}).replace(/%/g,"٪");
+ }catch(e){}
+}
 function goBack(){if(history.length>1)history.back();else location.hash="#/home"}
-window.addEventListener("DOMContentLoaded",()=>{const bb=$("#btnBack"),bh=$("#btnHome");if(bb)bb.onclick=goBack;if(bh)bh.onclick=()=>{location.hash="#/home"};route()});
+window.addEventListener("DOMContentLoaded",()=>{const bb=$("#btnBack"),bh=$("#btnHome");if(bb)bb.onclick=goBack;if(bh)bh.onclick=()=>{location.hash="#/home"};route();try{new MutationObserver(function(){arNum(V())}).observe(V(),{childList:true,subtree:true,characterData:true})}catch(e){}});
 window.addEventListener("error",e=>{const v=$("#view");if(v&&!v.dataset.err){v.dataset.err=1;v.insertAdjacentHTML("afterbegin",`<div class="warn">حدث خطأ غير متوقع: ${esc(e.message)}. أعد فتح الصفحة.</div>`)}});
 window.__epp={CALCS,runCalc,tutorReply,allLessons,mods,S:()=>S};
