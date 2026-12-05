@@ -7,7 +7,7 @@ header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#0a122
 header h1{font-size:16px;margin:0;flex:1;line-height:1.3}
 header h1 small{display:block;font-weight:400;opacity:.85;font-size:11px;direction:ltr;text-align:right}
 header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:6px 10px;font-size:15px}
-main{max-width:880px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
+main{max-width:880px;margin:0 auto;padding:12px 12px calc(85px + env(safe-area-inset-bottom))}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;align-items:stretch;z-index:20;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
 nav.tabs a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;text-align:center;text-decoration:none;color:var(--mut);font-size:11px;padding:2px 1px;overflow:visible}
 nav.tabs a b{display:block;height:24px;line-height:24px;font-size:20px;margin:0}
