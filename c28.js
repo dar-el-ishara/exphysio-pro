@@ -1,7 +1,7 @@
 /* c28: deeper rewrites of resp-3, nut-5, energy-1, cardio-1, musc-2, musc-4. New sources actually read this session: كتاب التشريح ووظائف الأعضاء المفتوح، الطبعة الثانية 22.5 (نقل الغازات), Shephard 2012 "The Impact of Ramadan Observance upon Athletic Performance" (PMC3397348). */
 R("shephard","Shephard 2012","The Impact of Ramadan Observance upon Athletic Performance","Shephard RJ. دورية علوم الرياضة Med 2012","https://pmc.ncbi.nlm.nih.gov/articles/PMC3397348/","مراجعة (النص الكامل)","أثر صيام رمضان على الأداء الرياضي.");
 rep("resp-3",l=>{l.lv=MID;l.src=["openstax"];l.b=[
-P("تبادل الغازات بيحصل في الحويصلات، لكن النقل في الدم هو اللي بيحدد وصول الأكسجين للعضلة. كتاب التشريح ووظائف الأعضاء المفتوح، الطبعة الثانية (22.5) بتشرح النقل بتفصيل."),
+P("تبادل الغازات بيحصل في الحويصلات، لكن النقل في الدم هو اللي بيحدد وصول الأكسجين للعضلة."),
 H("نسبة صغيرة مذابة"),
 P("الأكسجين قليل الذوبان في السوائل. المصدر بيقول إن المذاب في البلازما حوالي 1.5% فقط من الإجمالي، والباقي بيتنقل على الهيموجلوبين داخل كرات الدم الحمراء."),
 H("الهيموجلوبين"),
