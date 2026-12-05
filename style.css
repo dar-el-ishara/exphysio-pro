@@ -163,3 +163,5 @@ body.intro-open{overflow:hidden}
 /* ===== عزل الأكواد المركّبة ===== */
 .iso{direction:ltr;unicode-bidi:isolate-override;display:inline-block}
 .iso.plan{font-size:22px;font-weight:800;line-height:1.5}
+/* عدّاد الوحدة: ٢٠px أو أكبر مع اسمه */
+.cnt{font-size:20px;font-weight:700;color:var(--ink);display:block;margin-top:6px}
