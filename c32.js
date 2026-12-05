@@ -1,6 +1,6 @@
 /* c32: numbered step illustrations for the 11 field tests (drawn SVG, no external files). */
 (function(){
-const O="#ff8a3d",R="#ff5057",Y="#ffc266",W="#e8eef5",M="#a3b3c4",BG="#17212f",LN="#2a3a50";
+const O="#d97706",R="#c8102e",Y="#b45309",W="#1f2328",M="#5b636b",BG="#fffaf0",LN="#e2d9c6";
 const st=(c,w)=>`stroke="${c}" stroke-width="${w||3}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
 // stick figure; pose: stand, run, crouch, lie, jump, hands
 function fig(x,y,pose,c){c=c||O;let h=`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/>`,s=st(c,3.2);
