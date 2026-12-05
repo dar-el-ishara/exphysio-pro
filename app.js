@@ -8,6 +8,7 @@ const LS="epp_v1";
 /* ===== شاشة التعريف: النص كله هنا في ثابت واحد ===== */
 const APP_INTRO={
  key:"epp_intro_v1",
+ en:"Exercise Physiology Pro",
  t:"فسيولوجيا التمرين برو",
  s:"مرجع عربي عملي لفسيولوجيا التمرين: تفهم استجابة الجسم للجهد، وتقرأ أرقام لاعبك، وتختار الحمل على أساس علمي.",
  points:[
@@ -44,7 +45,7 @@ function isoCodes(root){
 function showIntro(){
  if(document.getElementById("introOv"))return;
  const o=document.createElement("div");o.className="intro";o.id="introOv";
- o.innerHTML=`<div class="intro-card"><h2>${esc(APP_INTRO.t)}</h2><p>${esc(APP_INTRO.s)}</p><ul>${APP_INTRO.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="b" id="introGo">${esc(APP_INTRO.btn)}</button></div>`;
+ o.innerHTML=`<div class="intro-card"><div class="intro-en" dir="ltr">${esc(APP_INTRO.en)}</div><h2>${esc(APP_INTRO.t)}</h2><p>${esc(APP_INTRO.s)}</p><ul>${APP_INTRO.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="b" id="introGo">${esc(APP_INTRO.btn)}</button></div>`;
  document.body.appendChild(o);document.body.classList.add("intro-open");
  const g=document.getElementById("introGo");
  if(g)g.onclick=()=>{try{localStorage.setItem(APP_INTRO.key,"1")}catch(e){}o.remove()};
