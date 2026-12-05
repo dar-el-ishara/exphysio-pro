@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const LS="epp_v1";
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}
- S=Object.assign({done:{},scores:[],tests:[],loads:[],well:[],theme:"dark",ans:{}},S||{})}
+ S=Object.assign({done:{},scores:[],tests:[],loads:[],well:[],theme:"light",ans:{}},S||{})}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){alert("تعذر الحفظ على الجهاز (التخزين ممتلئ أو معطل).")}}
 load();
 document.documentElement.dataset.theme=S.theme;
@@ -361,7 +361,9 @@ function tutorPage(){return `<h2>🤖 مدرّس الفسيولوجيا</h2><div
 function route(){const h=location.hash.replace(/^#\/?/,"")||"home";const [p,a]=h.split("/");
  const fn=pages[p]||pages.home;V().innerHTML=fn(a);window.scrollTo(0,0);
  document.querySelectorAll("nav.tabs a").forEach(x=>x.classList.toggle("on",x.dataset.t===({home:"home",curriculum:"curriculum",module:"curriculum",lesson:"curriculum",quiz:"curriculum",tools:"tools",calc:"tools",lab:"tools",test:"tools",monitor:"tools",vizlab:"tools",tutor:"tutor",progress:"progress",more:"progress"}[p]||"home")));
- bind();}
+ bind();
+ const t=$("#ttl"),h2=document.querySelector("#view h2"); document.querySelectorAll("#view > .card").forEach((c,i)=>{c.classList.add("sec");if(i%2)c.classList.add("acc")});
+ if(t){const nm="فسيولوجيا التمرين برو";const tx=h2?h2.textContent.replace(/[\u2000-\u2BFF\uFE0F]|[\uD800-\uDBFF][\uDC00-\uDFFF]/g,"").trim():""; t.textContent=(p==="home"||!tx)?nm:tx;}}
 function bind(){initViz();if(window.animInit)animInit();
  document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>runCalc(b.dataset.run));
  const d=$("#doneBtn");if(d)d.onclick=()=>{const id=location.hash.split("/")[2];S.done[id]?delete S.done[id]:S.done[id]=Date.now();save();route()};
@@ -389,6 +391,7 @@ function bind(){initViz();if(window.animInit)animInit();
 }
 function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.theme;save()}
 window.addEventListener("hashchange",route);
-window.addEventListener("DOMContentLoaded",()=>{$("#themeTop").onclick=toggleTheme;route()});
+function goBack(){if(history.length>1)history.back();else location.hash="#/home"}
+window.addEventListener("DOMContentLoaded",()=>{const bb=$("#btnBack"),bh=$("#btnHome");if(bb)bb.onclick=goBack;if(bh)bh.onclick=()=>{location.hash="#/home"};route()});
 window.addEventListener("error",e=>{const v=$("#view");if(v&&!v.dataset.err){v.dataset.err=1;v.insertAdjacentHTML("afterbegin",`<div class="warn">حدث خطأ غير متوقع: ${esc(e.message)}. أعد فتح الصفحة.</div>`)}});
 window.__epp={CALCS,runCalc,tutorReply,allLessons,mods,S:()=>S};
