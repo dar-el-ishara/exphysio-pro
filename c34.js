@@ -1,9 +1,9 @@
 /* c34: confirmed Arabic YouTube video per test. Only tests with a verified, playing, matching video appear. */
 (function(){
 const V={
- beep:{v:"s4NoKLQJAIc",t:"شرح مفصل لأختبار بيب (Beep test)"},
- jump:{v:"bohRIdA-Z5A",t:"إختبار الوثب العمودي — Sargent Test"},
- agility:{v:"ZpeDorE3t8s",t:"اختبار T للرشاقة"}
+ beep:{v:"s4NoKLQJAIc",t:"شرح مبسط لاختبار البيب خطوة بخطوة"},
+ jump:{v:"bohRIdA-Z5A",t:"شرح اختبار الوثب العمودي (سارجنت)"},
+ agility:{v:"ZpeDorE3t8s",t:"شرح اختبار T للرشاقة"}
 };
 window.vidHTML=function(id){const x=V[id];if(!x)return"";
  return `<div class="card"><h3>🎥 فيديو الاختبار</h3>
