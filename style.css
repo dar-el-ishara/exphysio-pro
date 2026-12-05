@@ -132,3 +132,20 @@ details.q summary{font-weight:800;cursor:pointer;font-size:.9rem;color:var(--ink
 details.q p{margin:8px 0 0;font-size:.88rem;color:var(--tx)}
 
 table td,table th{word-break:break-word}
+
+/* ===== جداول على الشاشة الضيقة: صفوف ككروت مكدّسة ===== */
+.tw{scrollbar-width:none;-ms-overflow-style:none}
+.tw::-webkit-scrollbar{display:none;width:0;height:0}
+@media (max-width:399px){
+  .tw{overflow:visible;margin:12px 0}
+  .tw table{display:block;border:0;font-size:.9rem;table-layout:auto}
+  .tw thead{display:none}
+  .tw th{display:none}
+  .tw tr:has(th){display:none}
+  .tw tbody{display:block}
+  .tw tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 8px;padding:9px 12px}
+  .tw td{display:block;width:auto!important;border:0;padding:0;text-align:right}
+  .tw td:first-child{font-weight:800;color:var(--ink);padding-bottom:5px;margin-bottom:5px;border-bottom:1px solid var(--line)}
+  .tw td+td{padding-top:2px;color:var(--tx)}
+  .tw td:empty{display:none}
+}
