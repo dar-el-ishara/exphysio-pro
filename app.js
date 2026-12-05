@@ -54,10 +54,9 @@ function showIntro(){
 
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(LS))}catch(e){S=null}
- S=Object.assign({done:{},scores:[],tests:[],loads:[],well:[],theme:"light",ans:{}},S||{})}
+ S=Object.assign({done:{},scores:[],tests:[],loads:[],well:[],ans:{}},S||{})}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){alert("تعذر الحفظ على الجهاز (التخزين ممتلئ أو معطل).")}}
 load();
-document.documentElement.dataset.theme=S.theme;
 const fmt=(n,d=1)=>Number.isFinite(n)?(+n.toFixed(d)).toLocaleString("en"):"-";
 const mods=D.modules, allLessons=mods.flatMap(m=>m.lessons.map(l=>Object.assign({},l,{mod:m.id})));
 const lessonById=id=>allLessons.find(l=>l.id===id)||allLessons.find(l=>(D.alias&&D.alias[id])===l.id), modById=id=>mods.find(m=>m.id===id);
@@ -68,7 +67,7 @@ function blocks(bs){return bs.map(b=>{
  if(b.t==="p")return `<p>${b.x}</p>`;
  if(b.t==="h")return `<h3>${b.x}</h3>`;
  if(b.t==="ul")return `<ul>${b.x.map(i=>`<li>${i}</li>`).join("")}</ul>`;
- if(b.t==="note")return `<div class="note"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l10 18H2zM12 10v5M12 18h.01'/></svg>️ ${b.x}</div>`;
+ if(b.t==="note")return `<div class="note"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l10 18H2zM12 10v5M12 18h.01'/></svg> ${b.x}</div>`;
  if(b.t==="warn")return `<div class="warn"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg> ${b.x}</div>`;
  if(b.t==="fb")return `<div class="fb"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8l3 2-1 4h-4l-1-4zM12 8V3M15 10l5-2M14 14l3 5M10 14l-3 5M9 10L4 8'/></svg> <b>في كرة القدم:</b> ${b.x}</div>`;
  if(b.t==="table")return `<div class="tw"><table><thead><tr>${b.x[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${b.x.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -107,19 +106,19 @@ VIZ.sarc=()=>`<h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path 
 <label>طول السارْكومير: <b id="sarT"></b></label><input type="range" dir="ltr" id="sarR" min="0" max="100" value="20">
 <div class="res" id="sarTxt"></div>
 <div class="note">رسم تعليمي مبسط. الأطوال الحقيقية بالميكرون تختلف، ولا نعرض أرقاماً هنا.</div>`;
-VIZ.heart=()=>`<h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z'/></svg>️ دورة القلب (رسم مبسط)</h3><svg viewBox="0 0 300 220" id="hSvg" style="width:100%"></svg>
+VIZ.heart=()=>`<h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z'/></svg> دورة القلب (رسم مبسط)</h3><svg viewBox="0 0 300 220" id="hSvg" style="width:100%"></svg>
 <div class="row"><button class="b s" data-hp="0">انبساط (Diastole)</button><button class="b s" data-hp="1">انقباض الأذينين</button><button class="b s" data-hp="2">انقباض البطينين</button></div>
 <div class="res" id="hTxt"></div>`;
 VIZ.body=()=>`<h3><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 8v7M8 11h8M12 15l-3 6M12 15l3 6'/></svg> خريطة أجهزة الجسم أثناء الجهد (اضغط على العضو)</h3>
 <svg viewBox="0 0 220 300" id="bodySvg" style="width:100%;max-height:340px">
-<circle cx="110" cy="40" r="26" fill="#8fb8d8"/><rect x="82" y="68" width="56" height="110" rx="22" fill="#8fb8d8"/>
-<rect x="46" y="72" width="24" height="95" rx="11" fill="#8fb8d8"/><rect x="150" y="72" width="24" height="95" rx="11" fill="#8fb8d8"/>
-<rect x="84" y="176" width="24" height="115" rx="11" fill="#8fb8d8"/><rect x="112" y="176" width="24" height="115" rx="11" fill="#8fb8d8"/>
+<circle cx="110" cy="40" r="26" fill="#e2d9c6"/><rect x="82" y="68" width="56" height="110" rx="22" fill="#e2d9c6"/>
+<rect x="46" y="72" width="24" height="95" rx="11" fill="#e2d9c6"/><rect x="150" y="72" width="24" height="95" rx="11" fill="#e2d9c6"/>
+<rect x="84" y="176" width="24" height="115" rx="11" fill="#e2d9c6"/><rect x="112" y="176" width="24" height="115" rx="11" fill="#e2d9c6"/>
 <g data-o="brain" style="cursor:pointer"><circle cx="110" cy="38" r="15" fill="#f4b8c8"/><path transform='translate(100.7,29.9) scale(0.779)' d='M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
 <g data-o="lungs" style="cursor:pointer"><ellipse cx="92" cy="105" rx="13" ry="22" fill="#f08080"/><ellipse cx="128" cy="105" rx="13" ry="22" fill="#f08080"/><path transform='translate(100.7,97.9) scale(0.779)' d='M12 4v9M11 8C8 8 5 12 4 17c0 3 3 3 5 1l2-3M13 8c3 0 6 4 7 9 0 3-3 3-5 1l-2-3' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
-<g data-o="heart" style="cursor:pointer"><circle cx="112" cy="122" r="11" fill="#c0392b"/><text x="112" y="127" font-size="12" text-anchor="middle">️</text></g>
+<g data-o="heart" style="cursor:pointer"><circle cx="112" cy="122" r="11" fill="#c0392b"/></g>
 <g data-o="muscle" style="cursor:pointer"><rect x="86" y="200" width="20" height="60" rx="9" fill="#d35400"/><rect x="114" y="200" width="20" height="60" rx="9" fill="#d35400"/><path transform='translate(100.7,222.9) scale(0.779)' d='M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
-<g data-o="skin" style="cursor:pointer"><rect x="48" y="90" width="20" height="40" rx="9" fill="#5dade2"/><path transform='translate(48.6,102.9) scale(0.779)' d='M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
+<g data-o="skin" style="cursor:pointer"><rect x="48" y="90" width="20" height="40" rx="9" fill="#d97706"/><path transform='translate(48.6,102.9) scale(0.779)' d='M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
 <g data-o="gut" style="cursor:pointer"><rect x="94" y="148" width="32" height="22" rx="9" fill="#e6b84c"/><path transform='translate(100.7,151.9) scale(0.779)' d='M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></g>
 </svg><div class="res" id="bodyTxt">اختر عضواً لترى دوره أثناء التمرين.</div>`;
 const BODY={brain:["الجهاز العصبي المركزي","يرسل أوامر التجنيد العضلي، وينظم التنفس والدورة الدموية، ويسهم في الإحساس بالتعب.","neuro-1"],
@@ -140,7 +139,7 @@ function initViz(){
   $("#sarSvg").innerHTML=h;$("#sarT").textContent=v<.33?"مسترخٍ / ممتد":v<.66?"انقباض متوسط":"منقبض بشدة";
   $("#sarTxt").innerHTML=v<.33?"الخيوط الرفيعة (أكتين) والسميكة (ميوسين) متداخلة جزئياً فقط.":v<.66?"رؤوس الميوسين تشدّ الأكتين نحو المركز، فتقترب خطوط Z من بعضها.":"تداخل أكبر بين الخيوط وقصر السارْكومير. الخيوط نفسها لا تتقصّر؛ تنزلق فوق بعضها (Sliding filament theory).";};s.oninput=upd;upd()}
  const hs=$("#hSvg");if(hs){const T=["الأذينان والبطينان مسترخيان، والدم يدخل الأذينين ثم يمتلئ البطينان معظمهما بشكل سلبي.","الأذينان ينقبضان ويدفعان باقي الدم إلى البطينين.","البطينان ينقبضان: الأيمن يدفع الدم إلى الرئتين والأيسر إلى الشريان الأورطي وبقية الجسم. الصمامات الأذينية البطينية تُغلق."];
-  const draw=p=>{const c=(a)=>a?"#e74c3c":"#f5a3a3";let h=`<rect x="40" y="30" width="95" height="50" rx="18" fill="${p==1?"#c0392b":"#5dade2"}" opacity=".85"/><rect x="165" y="30" width="95" height="50" rx="18" fill="${p==1?"#c0392b":"#e67e73"}" opacity=".85"/><rect x="40" y="90" width="95" height="100" rx="22" fill="${p==2?"#8e1b10":"#5dade2"}" opacity=".85"/><rect x="165" y="90" width="95" height="100" rx="22" fill="${p==2?"#8e1b10":"#e67e73"}" opacity=".85"/>`;
+  const draw=p=>{const c=(a)=>a?"#e74c3c":"#f5a3a3";let h=`<rect x="40" y="30" width="95" height="50" rx="18" fill="${p==1?"#c0392b":"#d97706"}" opacity=".85"/><rect x="165" y="30" width="95" height="50" rx="18" fill="${p==1?"#c0392b":"#e67e73"}" opacity=".85"/><rect x="40" y="90" width="95" height="100" rx="22" fill="${p==2?"#8e1b10":"#d97706"}" opacity=".85"/><rect x="165" y="90" width="95" height="100" rx="22" fill="${p==2?"#8e1b10":"#e67e73"}" opacity=".85"/>`;
    h+=`<text x="88" y="60" font-size="11" text-anchor="middle" fill="#fff">أذين أيمن</text><text x="212" y="60" font-size="11" text-anchor="middle" fill="#fff">أذين أيسر</text><text x="88" y="145" font-size="11" text-anchor="middle" fill="#fff">بطين أيمن</text><text x="212" y="145" font-size="11" text-anchor="middle" fill="#fff">بطين أيسر</text>`;
    h+=`<text x="150" y="16" font-size="10" text-anchor="middle" fill="var(--mut)">الأزرق: دم قليل الأكسجين — الأحمر: دم غني بالأكسجين (تصوير مبسط)</text>`;
    h+=p==0?`<text x="150" y="208" font-size="11" text-anchor="middle" fill="var(--tx)">↓ امتلاء</text>`:p==1?`<text x="150" y="208" font-size="11" text-anchor="middle" fill="var(--tx)">↓ الأذينان ← البطينان</text>`:`<text x="150" y="208" font-size="11" text-anchor="middle" fill="var(--tx)">↑ البطينان ← الرئتان / الجسم</text>`;
@@ -258,7 +257,7 @@ lesson(id){const l=lessonById(id);if(!l)return"غير موجود";const m=modByI
  const prev=m.lessons[i-1],next=m.lessons[i+1];
  return `<p><a href="#/module/${m.id}"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg> ${m.t}</a></p><div class="card" style="border-top:5px solid ${m.c}"><h2>${l.t}</h2> <span class="pill">${l.lv}</span>
  ${blocks(l.b)}
- ${l.key?`<div class="fb" style="background:rgba(11,111,184,.1);border-color:var(--pri)"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M14 10a4 4 0 1 0-1 2.5L21 20v-3h-3v-3h-3zM8 8h.01'/></svg> <b>أهم النقاط:</b><ul>${l.key.map(k=>`<li>${k}</li>`).join("")}</ul></div>`:""}
+ ${l.key?`<div class="fb" style="background:rgba(217,119,6,.12);border-color:var(--pri)"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M14 10a4 4 0 1 0-1 2.5L21 20v-3h-3v-3h-3zM8 8h.01'/></svg> <b>أهم النقاط:</b><ul>${l.key.map(k=>`<li>${k}</li>`).join("")}</ul></div>`:""}
  ${l.src?`<div class="src"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M20 11l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8'/></svg> المصادر: ${l.src.map(s=>{const r=D.refs.find(x=>x.id===s);return r?`<a href="#/more/refs">${esc(r.short)}</a>`:""}).join("، ")}</div>`:""}
  <button class="b g" id="doneBtn">${S.done[id]?"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg> تم الإنجاز (اضغط للإلغاء)":"<svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg> أنهيت هذا الدرس"}</button></div>
  ${termsHTML(l.terms)}
@@ -315,16 +314,15 @@ progress(){const sc=S.scores,ok=sc.filter(x=>x.ok).length;const w=weak();
  const perMod=mods.map(m=>{const ls=m.lessons,d=ls.filter(l=>S.done[l.id]).length;const qs=sc.filter(s=>s.mod===m.id);return {m,d,n:ls.length,q:qs.length,ok:qs.filter(x=>x.ok).length}});
  return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4'/></svg> تقدمي</h2><div class="card"><b>الدروس:</b> ${doneN()}/${total} (${pct()}%)<div class="bar"><i style="width:${pct()}%"></i></div><br><b>الأسئلة المجابة:</b> ${sc.length} — صحيح ${ok}${sc.length?` (${Math.round(ok/sc.length*100)}%)`:""}</div>
  <div class="card"><h3>حسب الوحدة</h3>${perMod.map(p=>`<div style="margin:8px 0"><a href="#/module/${p.m.id}">${p.m.ic} ${p.m.t}</a><br><small>دروس ${p.d}/${p.n} — أسئلة ${p.ok}/${p.q}</small><div class="bar"><i style="width:${p.d/p.n*100}%"></i></div></div>`).join("")}</div>
- <div class="card"><h3>المواضيع الضعيفة</h3>${w.length?w.map(x=>`<p><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l10 18H2zM12 10v5M12 18h.01'/></svg>️ ${esc(x.topic)} — نجاح ${Math.round(x.rate*100)}% <a href="#/quiz/${x.mod}">راجع واختبر</a></p>`).join(""):"لا يوجد (يظهر الموضوع هنا بعد إجابتين على الأقل مع نجاح أقل من 60%)."}</div>
+ <div class="card"><h3>المواضيع الضعيفة</h3>${w.length?w.map(x=>`<p><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3l10 18H2zM12 10v5M12 18h.01'/></svg> ${esc(x.topic)} — نجاح ${Math.round(x.rate*100)}% <a href="#/quiz/${x.mod}">راجع واختبر</a></p>`).join(""):"لا يوجد (يظهر الموضوع هنا بعد إجابتين على الأقل مع نجاح أقل من 60%)."}</div>
  <div class="card"><h3>توصية المراجعة</h3>${w.length?"ابدأ بالمواضيع أعلاه ثم أعد اختبار الوحدة.":(nextLessonRec())}</div>
  <div class="card"><button class="b r" id="resetAll"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'/></svg> مسح كل بياناتي (دروس، نتائج، سجلات)</button></div>`},
 more(sub){if(sub==="refs")return refsPage();if(sub==="glossary")return glossPage();if(sub==="honest")return honestPage();
- return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/></svg>️ المزيد</h2><div class="grid">
+ return `<h2><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/></svg> المزيد</h2><div class="grid">
  <a class="mod" href="#/more/refs"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg></span><b>المراجع العلمية</b></a>
  <a class="mod" href="#/more/glossary"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h10a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2zM17 5h2v15h-2M8 7h6M8 11h6'/></svg></span><b>القاموس والنطق</b></a>
  <a class="mod" href="#/progress"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4'/></svg></span><b>تقدمي</b></a>
  <a class="mod" href="#/more/honest"><span class="ic"><svg class='ico' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5l5 5L20 6.5'/></svg></span><b>ما هو كامل وما هو ناقص</b></a></div>
- <div class="card"><h3>المظهر</h3><button class="b s" id="themeBtn">تبديل الوضع الداكن / الفاتح</button></div>
  <div class="card"><h3>عن التطبيق</h3><button class="b s" id="introBtn">${esc(APP_INTRO.menu)}</button></div>`}
 };
 function modCard(m){const d=m.lessons.filter(l=>S.done[l.id]).length;return `<a class="mod" href="#/module/${m.id}" style="--c:${m.c}"><span class="ic">${m.ic}</span><b>${m.t}</b><div class="bar"><i style="width:${d/m.lessons.length*100}%"></i></div><small class="cnt">${d===0?"صفر":d} من ${m.lessons.length} درساً</small></a>`}
@@ -434,11 +432,9 @@ function bind(){initViz();document.querySelectorAll('#view table').forEach(funct
  const wa=$("#wadd");if(wa)wa.onclick=()=>{const v=[1,2,3,4].map(i=>Number($("#w"+i).value)),e=$("#werr");if([1,2,3,4].some(i=>!$("#w"+i).value.trim())||v.some(x=>!(x>=1&&x<=5))){e.textContent="كل بند من 1 إلى 5.";return}
   S.well.push({d:new Date().toISOString().slice(0,10),s:v.reduce((a,b)=>a+b,0)});save();route()};
  const ra=$("#resetAll");if(ra)ra.onclick=()=>{if(confirm("مسح كل بياناتك من هذا الجهاز؟")){localStorage.removeItem(LS);load();route()}};
- const th=$("#themeBtn");if(th)th.onclick=toggleTheme;
  const gq=$("#gq");if(gq){gq.oninput=()=>glossList(gq.value);glossList("")}
  const tg=$("#tgo");if(tg){const send=t=>{const q=(t||$("#tq").value).trim();if(!q)return;const c=$("#tchat");c.innerHTML+=`<div class="msg u">${esc(q)}</div><div class="msg a">${tutorReply(q)}</div>`;$("#tq").value="";c.scrollTop=c.scrollHeight};tg.onclick=()=>send();$("#tq").onkeydown=e=>{if(e.key==="Enter")send()};document.querySelectorAll(".tq").forEach(b=>b.onclick=()=>send(b.textContent))}
 }
-function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.theme;save()}
 window.addEventListener("hashchange",route);
 var ARD="٠١٢٣٤٥٦٧٨٩";
 function arNum(root){
